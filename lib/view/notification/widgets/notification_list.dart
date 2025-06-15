@@ -1,6 +1,6 @@
+import 'package:dental_clinic/view/notification/controller/notification_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../controller/notification_controller.dart';
 import 'date_header.dart';
 import 'notification_item.dart';
 

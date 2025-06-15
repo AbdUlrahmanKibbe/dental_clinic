@@ -1,8 +1,9 @@
-import 'package:car_parts_store/core/constants/app_colors.dart';
-import 'package:car_parts_store/core/constants/app_text_styles.dart';
+
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/core/constants/app_text_styles.dart';
+import 'package:dental_clinic/view/appointments_approve/controller/appointments_approve_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../controller/appointments_approve_controller.dart';
 
 class ApprovalMessage extends StatelessWidget {
   const ApprovalMessage({Key? key}) : super(key: key);
@@ -13,7 +14,6 @@ class ApprovalMessage extends StatelessWidget {
     return Column(
       children: [
         const SizedBox(height: 24),
-        // Thumbs-up icon
         Icon(Icons.thumb_up_alt, size: 90, color: AppColors.primary),
         const SizedBox(height: 55),
         Text(

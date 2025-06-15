@@ -1,5 +1,6 @@
-import 'package:car_parts_store/core/constants/app_colors.dart';
-import 'package:car_parts_store/view/appointments_approve/widgets/Icon_with_handle.dart';
+
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/view/appointments_approve/widgets/Icon_with_handle.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'controller/appointments_approve_controller.dart';
@@ -18,7 +19,6 @@ class AppointmentsApprovePage extends StatelessWidget {
       body: SafeArea(
         child: Stack(
           children: [
-            // 1) الخلفية التدرّج
             Container(
               width: double.infinity,
               height: double.infinity,

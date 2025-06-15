@@ -1,5 +1,7 @@
-import 'package:car_parts_store/core/constants/app_colors.dart';
-import 'package:car_parts_store/view/navigation/main_navigation_page.dart';
+
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/routes/app_pages.dart';
+import 'package:dental_clinic/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +26,8 @@ class MyApp extends StatelessWidget {
             primaryColor: AppColors.primary,
             fontFamily: 'Nunito',
           ),
-          home: MainNavigationPage(), 
+          initialRoute: AppRoutes.authWelcome,
+          getPages: AppPages.routes, 
         );
       },
     );

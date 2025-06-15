@@ -1,7 +1,5 @@
 
-
-
-import 'package:car_parts_store/core/data/notification_entity.dart';
+import 'package:dental_clinic/core/data/notification_entity.dart';
 
 class NotificationModel extends NotificationEntity {
   const NotificationModel({

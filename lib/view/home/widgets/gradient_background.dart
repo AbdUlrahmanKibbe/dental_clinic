@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -12,12 +11,9 @@ class GradientBackground extends StatelessWidget {
       height: 291.h,
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          begin: Alignment(0.00, -1.00),
+          begin: Alignment(0.00, -0.1),
           end: Alignment(0, 1),
-          colors: [
-            Color(0x00C4C4C4),
-            Color(0x7F209F85),
-          ],
+          colors: [Color(0x00C4C4C4), Color(0x7F209F85)],
         ),
       ),
     );

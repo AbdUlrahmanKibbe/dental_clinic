@@ -1,10 +1,9 @@
-// lib/view/appointments/appointments_page.dart
-import 'package:car_parts_store/core/constants/app_colors.dart';
-import 'package:car_parts_store/core/constants/app_text_styles.dart';
-import 'package:car_parts_store/view/appointments/controller/appointments_controller.dart';
-import 'package:car_parts_store/view/appointments_approve/appointments_approve_page.dart';
+
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/core/constants/app_text_styles.dart';
+import 'package:dental_clinic/view/appointments/controller/appointments_controller.dart';
+import 'package:dental_clinic/view/appointments_approve/appointments_approve_page.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'widgets/day_selector.dart';
 import 'widgets/slot_box.dart';

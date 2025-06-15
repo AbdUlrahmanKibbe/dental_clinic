@@ -1,13 +1,14 @@
 
-import 'package:car_parts_store/core/constants/app_colors.dart';
-import 'package:car_parts_store/core/constants/app_text_styles.dart';
-import 'package:car_parts_store/view/edit_profile/controller/edit_profile_controller.dart';
-import 'package:car_parts_store/view/edit_profile/widgets/date_picker_field.dart';
-import 'package:car_parts_store/view/edit_profile/widgets/form_field_item.dart';
-import 'package:car_parts_store/view/edit_profile/widgets/gender_selector.dart';
-import 'package:car_parts_store/view/edit_profile/widgets/password_field_item.dart';
-import 'package:car_parts_store/view/edit_profile/widgets/profile_image_picker.dart';
-import 'package:car_parts_store/view/edit_profile/widgets/save_button.dart';
+
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/core/constants/app_text_styles.dart';
+import 'package:dental_clinic/view/edit_profile/controller/edit_profile_controller.dart';
+import 'package:dental_clinic/view/edit_profile/widgets/date_picker_field.dart';
+import 'package:dental_clinic/view/edit_profile/widgets/form_field_item.dart';
+import 'package:dental_clinic/view/edit_profile/widgets/gender_selector.dart';
+import 'package:dental_clinic/view/edit_profile/widgets/password_field_item.dart';
+import 'package:dental_clinic/view/edit_profile/widgets/profile_image_picker.dart';
+import 'package:dental_clinic/view/edit_profile/widgets/save_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,7 +17,6 @@ class EditProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // إنشاء الكونترولر مع بيانات افتراضية
     final ctrl = Get.put(EditProfileController());
 
     return Scaffold(

@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
+
+  static const Color secondaryGradient = Color(0xFF79C0B1); // اللون الثاني للتدرّج
+
+
   static const Color background = Color(0xFFF5F6FA);
   static const Color primary = Color(0xFF209F85);
   // static const Color accent = Color(0xFF00C2D9);
@@ -24,6 +28,8 @@ class AppColors {
   static const Color textDeepSlate = Color(0xFF35364F);
 
   static const Color greyF6F6F6 = Color(0xFFF6F6F6);
+
+  static const Color grey600 = Color(0xFF757575);
 
 }
 

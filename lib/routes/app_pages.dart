@@ -1,0 +1,28 @@
+
+import 'package:dental_clinic/view/auth_welcome/auth_welcome_page.dart';
+import 'package:dental_clinic/view/doctor/doctor_page.dart';
+import 'package:dental_clinic/view/edit_profile/edit_profile_page.dart';
+import 'package:dental_clinic/view/forgot_password/forgot_password_page.dart';
+import 'package:dental_clinic/view/login/login_page.dart';
+import 'package:dental_clinic/view/navigation/main_navigation_page.dart';
+import 'package:dental_clinic/view/otp/otp_page.dart';
+import 'package:dental_clinic/view/password_reset/password_reset_page.dart';
+import 'package:dental_clinic/view/register/register_page.dart';
+import 'package:get/get_navigation/src/routes/get_route.dart';
+
+import 'app_routes.dart';
+
+class AppPages {
+  static final routes = [
+    GetPage(name: AppRoutes.authWelcome, page: () => const AuthWelcomePage()),
+    GetPage(name: AppRoutes.login, page: () => const LoginPage()),
+    GetPage(name: AppRoutes.register, page: () => const RegisterPage()),
+    GetPage(name: AppRoutes.navigation, page: () => MainNavigationPage()),
+    GetPage(name: AppRoutes.forgotPassword,page: () => const ForgotPasswordPage(),),
+    GetPage(name: AppRoutes.opt, page: () => OtpPage()),
+    GetPage(name: AppRoutes.passwordReset, page: () => PasswordResetPage()),
+    GetPage(name: AppRoutes.Editprofile, page: () => EditProfilePage()),
+    GetPage(name: AppRoutes.doctor, page: () => DoctorPage()),
+
+  ];
+}

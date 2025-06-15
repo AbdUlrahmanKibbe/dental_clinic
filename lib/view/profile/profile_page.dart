@@ -1,6 +1,7 @@
 
-import 'package:car_parts_store/core/constants/app_colors.dart';
-import 'package:car_parts_store/core/constants/app_text_styles.dart';
+import 'package:dental_clinic/routes/app_routes.dart';      
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'controller/profile_controller.dart';
@@ -15,6 +16,7 @@ class ProfilePage extends GetView<ProfileController> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: AppColors.primary,
         title: Text(
           'Hesap Bilgileri',
@@ -33,6 +35,7 @@ class ProfilePage extends GetView<ProfileController> {
                 final items = controller.menuItems;
                 final firstGroup = items.sublist(0, 4);
                 final secondGroup = items.sublist(4);
+
                 Widget buildCard(List<Map<String, String>> list) {
                   return Card(
                     color: AppColors.greyF6F6F6,
@@ -51,17 +54,21 @@ class ProfilePage extends GetView<ProfileController> {
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: list.length,
-                        separatorBuilder:
-                            (_, __) => const Divider(
-                              height: 1,
-                              color: AppColors.grey200,
-                            ),
+                        separatorBuilder: (_, __) => const Divider(
+                          height: 1,
+                          color: AppColors.grey200,
+                        ),
                         itemBuilder: (ctx, i) {
                           final m = list[i];
                           return ProfileMenuItem(
                             title: m['title']!,
                             iconPath: m['icon']!,
-                            onTap: () {},
+                            onTap: () {
+                              if (m['title'] == 'Randevularım') {
+                                Get.toNamed(AppRoutes.doctor);
+                              } else {
+                              }
+                            },
                           );
                         },
                       ),

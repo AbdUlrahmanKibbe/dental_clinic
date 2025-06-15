@@ -1,5 +1,6 @@
-import 'package:car_parts_store/core/constants/app_colors.dart';
-import 'package:car_parts_store/core/constants/app_text_styles.dart';
+
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class ConfirmButton extends StatelessWidget {

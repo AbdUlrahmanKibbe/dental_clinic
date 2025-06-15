@@ -1,5 +1,5 @@
 
-import 'package:car_parts_store/core/data/notification_model.dart';
+import 'package:dental_clinic/core/data/notification_model.dart';
 import 'package:get/get.dart';
 
 class NotificationController extends GetxController {

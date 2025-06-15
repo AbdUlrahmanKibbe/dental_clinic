@@ -1,15 +1,14 @@
-// lib/view/navigation/main_navigation_page.dart
 
+import 'package:dental_clinic/view/appointments/appointments_page.dart';
+import 'package:dental_clinic/view/home/home_page.dart';
+import 'package:dental_clinic/view/notification/controller/notification_controller.dart';
+import 'package:dental_clinic/view/notification/notification_page.dart';
+import 'package:dental_clinic/view/profile/controller/profile_controller.dart';
+import 'package:dental_clinic/view/profile/profile_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../view/appointments/appointments_page.dart';
-import '../../view/home/home_page.dart';
 import 'widgets/bottom_nav_bar.dart';
 import 'controller/navigation_controller.dart';
-import '../../view/notification/controller/notification_controller.dart';
-import '../../view/notification/notification_page.dart';
-import '../../view/profile/controller/profile_controller.dart';
-import '../../view/profile/profile_page.dart';
 
 class MainNavigationPage extends StatelessWidget {
   MainNavigationPage({Key? key}) : super(key: key) {
