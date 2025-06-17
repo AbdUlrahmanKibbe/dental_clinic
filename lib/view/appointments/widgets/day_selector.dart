@@ -1,5 +1,4 @@
-
-
+import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class DaySelector extends StatelessWidget {
@@ -11,8 +10,8 @@ class DaySelector extends StatelessWidget {
     required this.days,
     required this.selectedIndex,
     required this.onDaySelected,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +27,11 @@ class DaySelector extends StatelessWidget {
           final bool isSelected = idx == selectedIndex;
           return GestureDetector(
             onTap: () => onDaySelected(idx),
-            child: Container(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
               width: 51,
               decoration: BoxDecoration(
-                color: isSelected ? Color(0xFF4BB09C) : Color(0xFFFFFFFF),
+                color: isSelected ? AppColors.primary : Color(0xFFFFFFFF),
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(10),
                   bottomRight: Radius.circular(10),

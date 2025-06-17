@@ -11,7 +11,7 @@ import 'widgets/bottom_nav_bar.dart';
 import 'controller/navigation_controller.dart';
 
 class MainNavigationPage extends StatelessWidget {
-  MainNavigationPage({Key? key}) : super(key: key) {
+  MainNavigationPage({super.key}) {
     Get.lazyPut<NotificationController>(() => NotificationController(), fenix: true);
     Get.lazyPut<ProfileController>(() => ProfileController(), fenix: true);
   }

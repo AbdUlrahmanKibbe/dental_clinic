@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class BookingButton extends StatelessWidget {
   final VoidCallback onPressed;
 
-  const BookingButton({required this.onPressed, Key? key}) : super(key: key);
+  const BookingButton({required this.onPressed, super.key});
 
   @override
   Widget build(BuildContext context) {

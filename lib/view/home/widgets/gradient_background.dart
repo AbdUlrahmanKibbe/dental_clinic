@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GradientBackground extends StatelessWidget {
-  const GradientBackground({Key? key}) : super(key: key);
+  const GradientBackground({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +13,7 @@ class GradientBackground extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment(0.00, -0.1),
           end: Alignment(0, 1),
-          colors: [Color(0x00C4C4C4), Color(0x7F209F85)],
+          colors: [Color(0x00C4C4C4), Color(0XFF7c6dfc)],
         ),
       ),
     );

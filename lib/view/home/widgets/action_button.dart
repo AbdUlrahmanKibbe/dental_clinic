@@ -1,12 +1,14 @@
-
+import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class Group161 extends StatelessWidget {
+  const Group161({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
+        SizedBox(
           width: 54.39,
           height: 26.01,
           child: Stack(
@@ -18,7 +20,7 @@ class Group161 extends StatelessWidget {
                   width: 54.39,
                   height: 26.01,
                   decoration: ShapeDecoration(
-                    color: Color(0xFF6FBBAC),
+                    color: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(3),
                     ),
@@ -28,7 +30,7 @@ class Group161 extends StatelessWidget {
               Positioned(
                 left: 2.76,
                 top: 6.70,
-                child: Container(
+                child: SizedBox(
                   width: 48.88,
                   height: 12.45,
                   child: Stack(

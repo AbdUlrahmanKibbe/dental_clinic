@@ -2,28 +2,30 @@ import 'package:flutter/material.dart';
 
 class AppColors {
 
-  static const Color secondaryGradient = Color(0xFF79C0B1); // اللون الثاني للتدرّج
+  // static const Color secondaryGradient = Color(0xFF79C0B1); // اللون الثاني للتدرّج
+  static const Color secondaryGradient = Color(0xFFA89FFC); // اللون الثاني للتدرّج
 
 
   static const Color background = Color(0xFFF5F6FA);
-  static const Color primary = Color(0xFF209F85);
+  // static const Color primary = Color(0xFF209F85);
+  static const Color primary = Color(0xFF7c6dfc);
   // static const Color accent = Color(0xFF00C2D9);
   static const Color white = Colors.white;
   static const Color whiteFFFFFF = Color(0xFFFFFFFF);
   static const Color black = Colors.black;
   static const Color textDark = Color(0xFF333333);
-  // static const Color textLight = Color(0xFF888888);
   static const Color textA6A3B8 = Color(0xFFA6A3B8);
   static const Color text898A8D = Color(0xFF898A8D);
   static const Color grey200 = Color(0xFFEEEEEE);
   static const Color yellowFFFEC4 = Color(0xFFFEC413);
 
-   static const Color selectedBg = Color(0x809FD9CD); // اللون مع الشفافية
-  static const Color iconColor = Color(0xFF209F85); // اللون الأساسي
+   static const Color selectedBg = Color(0xFFA89FFC); // اللون مع الشفافية
+  static const Color iconColor = Color(0xFF7c6dfc); // اللون الأساسي
 
   static const Color darkCoffeeBrown = Color(0xFF4E3E34);
   
-  static const Color iconBgLightTeal = Color(0xFFCFECE6);
+  // static const Color iconBgLightTeal = Color(0xFFCFECE6);
+  static const Color iconBgLightTeal = Color(0xFFE5E0FC);
 
   static const Color textDeepSlate = Color(0xFF35364F);
 

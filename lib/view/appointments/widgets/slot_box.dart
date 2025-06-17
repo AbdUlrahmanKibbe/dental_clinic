@@ -10,8 +10,8 @@ class SlotBox extends StatelessWidget {
     required this.slots,
     required this.selected,
     required this.onSelect,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,15 +23,13 @@ class SlotBox extends StatelessWidget {
             final bool isSelected = slot == selected;
             return GestureDetector(
               onTap: () => onSelect(slot),
-              child: Container(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
                 width: 102,
                 height: 33,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color:
-                      isSelected
-                          ? const Color(0xFF4BB09C)
-                          : const Color(0xFFFFFFFF),
+                  color: isSelected ? AppColors.primary : AppColors.white,
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(10),
                     bottomRight: Radius.circular(10),

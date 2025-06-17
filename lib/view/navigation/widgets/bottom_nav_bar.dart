@@ -7,10 +7,10 @@ class BottomNavBar extends StatelessWidget {
   final ValueChanged<int>? onTap;
 
   const BottomNavBar({
-    Key? key,
+    super.key,
     this.currentIndex = 0,
     this.onTap,
-  }) : super(key: key);
+  });
 
   static const _icons = [
     'assets/icons/ic_home.svg',
@@ -42,7 +42,7 @@ class BottomNavBar extends StatelessWidget {
             ),
             child: SvgPicture.asset(
               _icons[idx],
-              color: AppColors.iconColor,
+              color:isSelected ? AppColors.white : AppColors.iconColor,
               width: 22,
               height: 22,
             ),
