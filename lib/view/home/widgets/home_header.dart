@@ -1,4 +1,3 @@
-
 import 'package:dental_clinic/view/home/controller/home_controller.dart';
 import 'package:dental_clinic/view/home/widgets/side_rect_clipper.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +12,7 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final cutAmount = 22.w;
+    final cutAmount = 24.w;
     final diameter = screenWidth + cutAmount * 2;
 
     return Obx(() {

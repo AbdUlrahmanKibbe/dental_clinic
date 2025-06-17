@@ -32,7 +32,7 @@ class OtpPage extends StatelessWidget {
           children: [
             SizedBox(height: 64.h),
             SvgPicture.asset(
-              'assets/images/logo2.svg',
+              'assets/images/logo.svg',
               width: 50.w,
               height: 50.w,
             ),

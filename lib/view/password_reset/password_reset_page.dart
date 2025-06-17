@@ -32,7 +32,7 @@ class PasswordResetPage extends StatelessWidget {
             children: [
               Center(
                 child: SvgPicture.asset(
-                  'assets/images/logo2.svg',
+                  'assets/images/logo.svg',
                   width: 50.w,
                   height: 50.w,
                 ),

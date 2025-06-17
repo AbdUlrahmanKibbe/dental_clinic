@@ -23,7 +23,7 @@ class AppointmentsApprovePage extends StatelessWidget {
             height: double.infinity,
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF4BB09C), Color(0xFF44B3AC)],
+                colors: [Color(0xFFA399FD), Color(0xFFCBC5FE)],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               ),

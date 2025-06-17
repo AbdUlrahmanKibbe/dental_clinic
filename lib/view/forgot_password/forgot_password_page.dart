@@ -35,7 +35,7 @@ class ForgotPasswordPage extends StatelessWidget {
               const SizedBox(height: 64),
 
               SvgPicture.asset(
-                'assets/images/logo2.svg',
+                'assets/images/logo.svg',
                 width: 50,
                 height: 50,
                 fit: BoxFit.contain,
