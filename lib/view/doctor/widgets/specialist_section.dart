@@ -10,9 +10,10 @@ class SpecialistSection extends GetView<DoctorController> {
   Widget build(BuildContext context) {
     return Obx(
       () => Column(
-        children: controller.specialists
-            .map((doc) => SpecialistListTile(data: doc))
-            .toList(),
+        children:
+            controller.specialists
+                .map((doc) => SpecialistListTile(data: doc))
+                .toList(),
       ),
     );
   }

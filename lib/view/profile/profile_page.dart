@@ -1,5 +1,4 @@
-
-import 'package:dental_clinic/routes/app_routes.dart';      
+import 'package:dental_clinic/routes/app_routes.dart';
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -33,8 +32,8 @@ class ProfilePage extends GetView<ProfileController> {
               const SizedBox(height: 12),
               Obx(() {
                 final items = controller.menuItems;
-                final firstGroup = items.sublist(0, 4);
-                final secondGroup = items.sublist(4);
+                final firstGroup = items.sublist(0, 7);
+                final secondGroup = items.sublist(7);
 
                 Widget buildCard(List<Map<String, String>> list) {
                   return Card(
@@ -54,10 +53,11 @@ class ProfilePage extends GetView<ProfileController> {
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: list.length,
-                        separatorBuilder: (_, __) => const Divider(
-                          height: 1,
-                          color: AppColors.grey200,
-                        ),
+                        separatorBuilder:
+                            (_, __) => const Divider(
+                              height: 1,
+                              color: AppColors.grey200,
+                            ),
                         itemBuilder: (ctx, i) {
                           final m = list[i];
                           return ProfileMenuItem(
@@ -66,7 +66,14 @@ class ProfilePage extends GetView<ProfileController> {
                             onTap: () {
                               if (m['title'] == 'Randevularım') {
                                 Get.toNamed(AppRoutes.doctor);
-                              } else {
+                              } else if (m['title'] == 'Destek') {
+                                Get.toNamed(AppRoutes.supports);
+                              } else if (m['title'] == 'Oral Diagnoz') {
+                                Get.toNamed(AppRoutes.oralDiagnosis);
+                              } else if (m['title'] == 'Galeri') {
+                                Get.toNamed(AppRoutes.galeri);
+                              } else if (m['title'] == 'Ödemeler') {
+                                Get.toNamed(AppRoutes.payments);
                               }
                             },
                           );
@@ -77,10 +84,7 @@ class ProfilePage extends GetView<ProfileController> {
                 }
 
                 return Column(
-                  children: [
-                    buildCard(firstGroup),
-                    buildCard(secondGroup),
-                  ],
+                  children: [buildCard(firstGroup), buildCard(secondGroup)],
                 );
               }),
             ],

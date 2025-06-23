@@ -32,6 +32,8 @@ class AppColors {
   static const Color greyF6F6F6 = Color(0xFFF6F6F6);
 
   static const Color grey600 = Color(0xFF757575);
+    static const Color patientMessageBg = Color(0xFFF5F6F7);
+
 
 }
 

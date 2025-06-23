@@ -8,4 +8,10 @@ abstract class AppRoutes {
   static const passwordReset = '/password-reset';
   static const Editprofile = '/Editprofile';
   static const doctor = '/doctor';
+  static const String supports = '/supports';
+  static const String chat = '/chat';
+  static const String payments = '/payments';
+  static const String oralDiagnosis     = '/oral-diagnosis';
+  static const String galeri     = '/galeri';
+  static const String odemeler     = '/odemeler';
 }

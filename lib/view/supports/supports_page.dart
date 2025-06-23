@@ -1,0 +1,32 @@
+
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/view/supports/controller/supports_controller.dart';
+import 'package:dental_clinic/view/supports/widgets/support_card.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class SupportsPage extends StatelessWidget {
+  const SupportsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final ctrl = Get.put(SupportsController());
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: AppColors.primary,
+        leading: const BackButton(color: AppColors.white),
+        title: const Text('Destek', style: TextStyle(color: AppColors.white)),
+        centerTitle: true,
+      ),
+      body: SafeArea(
+        child: Obx(() => ListView.builder(
+          padding: const EdgeInsets.all(16),
+          itemCount: ctrl.supports.length,
+          itemBuilder: (_, idx) => SupportCard(index: idx),
+        )),
+      ),
+    );
+  }
+}
