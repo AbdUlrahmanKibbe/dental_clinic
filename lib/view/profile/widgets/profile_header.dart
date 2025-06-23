@@ -2,16 +2,14 @@
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:dental_clinic/routes/app_routes.dart';
-import 'package:dental_clinic/view/profile/controller/profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProfileHeader extends StatelessWidget {
-  const ProfileHeader({Key? key}) : super(key: key);
+  const ProfileHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final ctrl = Get.find<ProfileController>();
 
     return Column(
       children: [

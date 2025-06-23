@@ -44,6 +44,9 @@ class FormFieldItem extends GetView<EditProfileController> {
           ),
           const SizedBox(height: 12), // المسافة بين السطر والسطر السفلي
           TextField(
+            onTapOutside: (event) {
+              FocusManager.instance.primaryFocus!.unfocus();
+            },
             keyboardType: type,
             controller: TextEditingController(text: field.value)
               ..selection = TextSelection.collapsed(offset: field.value.length),

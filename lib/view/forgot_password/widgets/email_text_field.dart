@@ -1,4 +1,3 @@
-
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +27,9 @@ class EmailTextField extends StatelessWidget {
             ),
           ),
           TextField(
+            onTapOutside: (event) {
+              FocusManager.instance.primaryFocus!.unfocus();
+            },
             controller: controller,
             keyboardType: TextInputType.emailAddress,
             style: AppTextStyles.body,

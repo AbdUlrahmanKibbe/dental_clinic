@@ -24,6 +24,9 @@ class OtpBox extends StatelessWidget {
       width: 46.w,
       height: 46.w,
       child: TextField(
+        onTapOutside: (event) {
+          FocusManager.instance.primaryFocus!.unfocus();
+        },
         controller: controller,
         focusNode: focusNode,
         autofocus: autoFocus,

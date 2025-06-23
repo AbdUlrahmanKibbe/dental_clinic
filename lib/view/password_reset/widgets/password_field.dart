@@ -10,12 +10,15 @@ class PasswordField extends StatelessWidget {
   const PasswordField({
     required this.controller,
     required this.hintText,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
+      onTapOutside: (event) {
+        FocusManager.instance.primaryFocus!.unfocus();
+      },
       controller: controller,
       obscureText: true,
       decoration: InputDecoration(

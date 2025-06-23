@@ -24,6 +24,9 @@ class MessageInputField extends StatelessWidget {
           children: [
             Expanded(
               child: TextField(
+                onTapOutside: (event) {
+                  FocusManager.instance.primaryFocus!.unfocus();
+                },
                 onChanged: (v) => ctrl.input.value = v,
                 controller: TextEditingController(text: ctrl.input.value)
                   ..selection = TextSelection.collapsed(
@@ -38,7 +41,7 @@ class MessageInputField extends StatelessWidget {
                   hintStyle: TextStyle(
                     color: AppColors.whiteFFFFFF,
                     fontSize: 16,
-                    fontWeight: FontWeight.w400, 
+                    fontWeight: FontWeight.w400,
                   ),
                   border: InputBorder.none,
                 ),

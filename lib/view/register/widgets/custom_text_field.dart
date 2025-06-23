@@ -43,6 +43,9 @@ class CustomTextField extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         TextField(
+          onTapOutside: (event) {
+            FocusManager.instance.primaryFocus!.unfocus();
+          },
           keyboardType: keyboardType,
           obscureText: obscureText,
           decoration: InputDecoration(

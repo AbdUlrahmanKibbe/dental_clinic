@@ -1,4 +1,3 @@
-
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -42,6 +41,9 @@ class CustomTextField extends StatelessWidget {
         const SizedBox(height: 12),
         TextField(
           obscureText: obscureText,
+          onTapOutside: (event) {
+            FocusManager.instance.primaryFocus!.unfocus();
+          },
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: AppTextStyles.body.copyWith(color: AppColors.textA6A3B8),
