@@ -1,4 +1,3 @@
-
 import 'package:dental_clinic/view/oral_diagnosis/controller/oral_diagnosis_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -20,6 +19,12 @@ class ToothWidget extends StatelessWidget {
     Key? key,
   }) : super(key: key);
 
+  static const _palette = <Color>[
+    AppColors.primary,
+    AppColors.secondaryGradient,
+    Colors.white,
+  ];
+
   @override
   Widget build(BuildContext context) {
     final ctrl = Get.find<OralDiagnosisController>();
@@ -30,14 +35,54 @@ class ToothWidget extends StatelessWidget {
       width: size.width,
       height: size.height,
       child: GestureDetector(
-        onTap: () => ctrl.toggleTooth(id, isUpper),
+        onTap: () {},
+        onLongPress: () async {
+          final chosen = await showModalBottomSheet<Color>(
+            context: context,
+            builder:
+                (_) => Container(
+                  padding: const EdgeInsets.all(16),
+                  child: Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children:
+                        _palette.map((c) {
+                          return GestureDetector(
+                            onTap: () => Navigator.of(context).pop(c),
+                            child: Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: c,
+                                shape: BoxShape.circle,
+                                border: Border.all(color: Colors.black26),
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                  ),
+                ),
+          );
+          if (chosen != null) {
+            ctrl.setToothColor(id, chosen);
+          }
+        },
         child: Obx(() {
+          final custom = ctrl.customColors[id];
+          if (custom != null) {
+            return SvgPicture.asset(
+              'assets/teeth/tooth$id.svg',
+              color: custom,
+              fit: BoxFit.contain,
+            );
+          }
+
           final selected =
               isUpper
                   ? ctrl.selectedUpperTeeth.contains(id)
                   : ctrl.selectedLowerTeeth.contains(id);
 
-          final Color fillColor =
+          final fillColor =
               selected
                   ? (isUpper ? AppColors.primary : AppColors.secondaryGradient)
                   : AppColors.white;
