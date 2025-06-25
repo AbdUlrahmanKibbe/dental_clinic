@@ -20,8 +20,8 @@ class ChatPage extends StatelessWidget {
 
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: const BackButton(color: AppColors.white),
@@ -60,8 +60,8 @@ class ChatPage extends StatelessWidget {
                 itemBuilder: (_, i) {
                   final msg = ctrl.messages[i];
                   final delayMs = 250 + i * 50;
-                  return FadeInDownBig(
-                    delay: Duration(milliseconds: delayMs),
+                  return FadeInUpBig(
+                    duration: Duration(milliseconds: delayMs),
                     child: MessageBubble(
                       text: msg.text,
                       isMe: !msg.isMe,
@@ -75,7 +75,7 @@ class ChatPage extends StatelessWidget {
           ),
 
           FadeInUp(
-            delay: const Duration(
+            duration: const Duration(
               milliseconds: 250 + 10 * 50,
             ), 
             child: const MessageInputField(),

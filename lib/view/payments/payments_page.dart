@@ -18,8 +18,8 @@ class PaymentsPage extends StatelessWidget {
       backgroundColor: AppColors.background,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: const BackButton(color: AppColors.whiteFFFFFF),
@@ -38,8 +38,8 @@ class PaymentsPage extends StatelessWidget {
         padding: const EdgeInsets.all(25),
         child: Column(
           children: [
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 250),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 250),
               child: Obx(() {
                 final debt = ctrl.totalDebt.value;
                 final pressed = ctrl.isContainerPressed.value;
@@ -83,13 +83,13 @@ class PaymentsPage extends StatelessWidget {
               }),
             ),
 
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 300),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 300),
               child: const SizedBox(height: 27),
             ),
 
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 350),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 350),
               child: Obx(
                 () => TogglePaymentsButtons(
                   showPending: ctrl.showPending.value,

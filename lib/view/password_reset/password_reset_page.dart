@@ -19,8 +19,8 @@ class PasswordResetPage extends StatelessWidget {
       backgroundColor: AppColors.background,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 150),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 150),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: const BackButton(color: AppColors.white),
@@ -38,8 +38,8 @@ class PasswordResetPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 200),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 200),
                 child: Center(
                   child: SvgPicture.asset(
                     'assets/images/logo-mezial.svg',
@@ -51,8 +51,8 @@ class PasswordResetPage extends StatelessWidget {
 
               SizedBox(height: 28.h),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 250),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 250),
                 child: Text(
                   'Şifre Yenileme',
                   style: AppTextStyles.subHeader.copyWith(
@@ -65,8 +65,8 @@ class PasswordResetPage extends StatelessWidget {
 
               SizedBox(height: 66.h),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 300),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 300),
                 child: PasswordField(
                   controller: controller.passwordCtl,
                   hintText: 'Şifre',
@@ -75,8 +75,8 @@ class PasswordResetPage extends StatelessWidget {
 
               SizedBox(height: 18.h),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 350),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 350),
                 child: PasswordField(
                   controller: controller.confirmPasswordCtl,
                   hintText: 'Şifre Doğrulama',
@@ -85,8 +85,8 @@ class PasswordResetPage extends StatelessWidget {
 
               SizedBox(height: 36.h),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 400),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 400),
                 child: ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(

@@ -30,15 +30,15 @@ class AuthWelcomePage extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                FadeInDownBig(
-                  delay: const Duration(milliseconds: 200),
+                FadeInUpBig(
+                  duration: const Duration(milliseconds: 200),
                   child: const Logo(),
                 ),
 
                 const SizedBox(height: 131),
 
-                FadeInDownBig(
-                  delay: const Duration(milliseconds: 250),
+                FadeInUpBig(
+                  duration: const Duration(milliseconds: 250),
                   child: Text(
                     'Ücretsiz hesap oluştur',
                     style: AppTextStyles.welcomeTitle,
@@ -47,8 +47,8 @@ class AuthWelcomePage extends StatelessWidget {
 
                 const SizedBox(height: 50),
 
-                FadeInDownBig(
-                  delay: const Duration(milliseconds: 300),
+                FadeInUpBig(
+                  duration: const Duration(milliseconds: 300),
                   child: RoundedButton(
                     label: 'Kayıt Ol',
                     backgroundColor: AppColors.primary,
@@ -59,8 +59,8 @@ class AuthWelcomePage extends StatelessWidget {
 
                 const SizedBox(height: 22),
 
-                FadeInDownBig(
-                  delay: const Duration(milliseconds: 350),
+                FadeInUpBig(
+                  duration: const Duration(milliseconds: 350),
                   child: RoundedButton(
                     label: 'Giriş Yap',
                     backgroundColor: AppColors.whiteFFFFFF,

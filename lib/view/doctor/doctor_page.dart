@@ -18,8 +18,8 @@ class DoctorPage extends StatelessWidget {
 
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: BackButton(color: AppColors.white),
@@ -35,18 +35,18 @@ class DoctorPage extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                FadeInDownBig(
-                  delay: const Duration(milliseconds: 250),
+                FadeInUpBig(
+                  duration: const Duration(milliseconds: 250),
                   child: const SizedBox(height: 20),
                 ),
 
-                FadeInDownBig(
-                  delay: const Duration(milliseconds: 300),
+                FadeInUpBig(
+                  duration: const Duration(milliseconds: 300),
                   child: const SpecialistSection(),
                 ),
 
-                FadeInDownBig(
-                  delay: const Duration(milliseconds: 350),
+                FadeInUpBig(
+                  duration: const Duration(milliseconds: 350),
                   child: const SizedBox(height: 44),
                 ),
               ],

@@ -24,15 +24,15 @@ class NotificationPage extends GetView<NotificationController> {
 
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(kToolbarHeight),
-          child: FadeInDownBig(
+          child: FadeInUpBig(
             key: pageKey, 
-            delay: const Duration(milliseconds: 200),
+            duration: const Duration(milliseconds: 200),
             child: AppBar(
               automaticallyImplyLeading: false,
               backgroundColor: AppColors.primary,
-              title: FadeInDownBig(
+              title: FadeInUpBig(
                 key: pageKey, 
-                delay: const Duration(milliseconds: 250),
+                duration: const Duration(milliseconds: 250),
                 child: Text(
                   'Bildirimler',
                   style: AppTextStyles.header.copyWith(color: AppColors.white),
@@ -44,9 +44,9 @@ class NotificationPage extends GetView<NotificationController> {
         ),
 
         body: SafeArea(
-          child: FadeInDownBig(
+          child: FadeInUpBig(
             key: pageKey, 
-            delay: const Duration(milliseconds: 300),
+            duration: const Duration(milliseconds: 300),
             child: const NotificationList(),
           ),
         ),

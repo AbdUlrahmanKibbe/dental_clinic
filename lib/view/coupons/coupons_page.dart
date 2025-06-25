@@ -20,8 +20,8 @@ class CouponsPage extends GetView<CouponsController> {
       // 1️⃣ AppBar بحركة دخول من الأعلى
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: const BackButton(color: AppColors.white),
@@ -45,8 +45,8 @@ class CouponsPage extends GetView<CouponsController> {
               itemBuilder: (_, idx) {
                 // كل بطاقة تتأخر عن سابقتها بمقدار 50ms
                 final delay = 250 + idx * 50;
-                return FadeInDownBig(
-                  delay: Duration(milliseconds: delay),
+                return FadeInUpBig(
+                  duration: Duration(milliseconds: delay),
                   child: CouponCard(coupon: list[idx]),
                 );
               },

@@ -19,8 +19,8 @@ class ProfilePage extends GetView<ProfileController> {
       // 1️⃣ AppBar يدخل أولاً
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             automaticallyImplyLeading: false,
             backgroundColor: AppColors.primary,
@@ -39,8 +39,8 @@ class ProfilePage extends GetView<ProfileController> {
           child: Column(
             children: [
               // 2️⃣ Header يدخل بعد 250ms
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 250),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 250),
                 child: const ProfileHeader(),
               ),
 
@@ -54,8 +54,8 @@ class ProfilePage extends GetView<ProfileController> {
                   List<Map<String, String>> list,
                   int delay,
                 ) {
-                  return FadeInDownBig(
-                    delay: Duration(milliseconds: delay),
+                  return FadeInUpBig(
+                    duration: Duration(milliseconds: delay),
                     child: Card(
                       color: AppColors.greyF6F6F6,
                       margin: const EdgeInsets.symmetric(

@@ -22,7 +22,7 @@ class OtpPage extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
         child: FadeInDown(
-          delay: const Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             elevation: 0,
@@ -41,8 +41,8 @@ class OtpPage extends StatelessWidget {
           children: [
             SizedBox(height: 64.h),
 
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 200),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 200),
               child: SvgPicture.asset(
                 'assets/images/logo-mezial.svg',
                 width: 50.w,
@@ -52,8 +52,8 @@ class OtpPage extends StatelessWidget {
 
             SizedBox(height: 28.h),
 
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 250),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 250),
               child: Text(
                 'Kodu Girin',
                 style: AppTextStyles.subHeader.copyWith(
@@ -66,8 +66,8 @@ class OtpPage extends StatelessWidget {
 
             SizedBox(height: 63.h),
 
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 300),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 300),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -86,8 +86,8 @@ class OtpPage extends StatelessWidget {
 
             SizedBox(height: 23.h),
 
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 350),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 350),
               child: Obx(
                 () => PrimaryButton(
                   onPressed: controller.verify,
@@ -98,8 +98,8 @@ class OtpPage extends StatelessWidget {
 
             SizedBox(height: 17.h),
 
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 400),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 400),
               child: CancelButton(onPressed: controller.cancel),
             ),
           ],

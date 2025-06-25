@@ -19,8 +19,8 @@ class RegisterPage extends StatelessWidget {
 
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: const BackButton(color: AppColors.white),
@@ -40,8 +40,8 @@ class RegisterPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 200),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 200),
                 child: CustomTextField(
                   iconSvgPath: 'assets/icons/ic_person.svg',
                   label: 'Ad Soyad',
@@ -50,8 +50,8 @@ class RegisterPage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 250),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 250),
                 child: CustomTextField(
                   iconSvgPath: 'assets/icons/ic_email.svg',
                   label: 'E-posta',
@@ -61,8 +61,8 @@ class RegisterPage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 300),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 300),
                 child: CustomTextField(
                   iconSvgPath: 'assets/icons/ic_phone1.svg',
                   label: 'Telefon Numarası',
@@ -72,8 +72,8 @@ class RegisterPage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 350),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 350),
                 child: CustomTextField(
                   iconSvgPath: 'assets/icons/ic_lock.svg',
                   label: 'Şifre',
@@ -84,8 +84,8 @@ class RegisterPage extends StatelessWidget {
               ),
               const SizedBox(height: 3),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 400),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 400),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -115,8 +115,8 @@ class RegisterPage extends StatelessWidget {
               ),
               const SizedBox(height: 40),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 450),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 450),
                 child: RoundedButton(
                   label: 'Kayıt OL',
                   backgroundColor: AppColors.primary,

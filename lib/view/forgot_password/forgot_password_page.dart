@@ -20,8 +20,8 @@ class ForgotPasswordPage extends StatelessWidget {
 
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: const BackButton(color: AppColors.white),
@@ -42,8 +42,8 @@ class ForgotPasswordPage extends StatelessWidget {
             children: [
               const SizedBox(height: 64),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 250),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 250),
                 child: SvgPicture.asset(
                   'assets/images/logo-mezial.svg',
                   width: 50,
@@ -54,8 +54,8 @@ class ForgotPasswordPage extends StatelessWidget {
 
               const SizedBox(height: 28),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 300),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 300),
                 child: const Text(
                   'Şifremi Unuttum',
                   style: TextStyle(
@@ -68,8 +68,8 @@ class ForgotPasswordPage extends StatelessWidget {
 
               const SizedBox(height: 9),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 350),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 350),
                 child: const Text(
                   'Aşağıya e-posta adresinizi girin',
                   style: TextStyle(
@@ -82,15 +82,15 @@ class ForgotPasswordPage extends StatelessWidget {
 
               const SizedBox(height: 59),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 400),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 400),
                 child: const EmailTextField(),
               ),
 
               const SizedBox(height: 46),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 450),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 450),
                 child: RoundedButton(
                   label: 'Şifre Yenile',
                   backgroundColor: AppColors.primary,

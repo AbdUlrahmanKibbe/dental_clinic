@@ -37,8 +37,8 @@ class AppointmentsPage extends StatelessWidget {
           Positioned(
             left: 110,
             top: -5,
-            child: FadeInDownBig(
-              delay: const Duration(milliseconds: 150),
+            child: FadeInUpBig(
+              duration: const Duration(milliseconds: 150),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(15),
                 child: Image.asset(
@@ -70,8 +70,8 @@ class AppointmentsPage extends StatelessWidget {
                           controller: scrollController,
                           padding: const EdgeInsets.only(top: 20, bottom: 30),
                           children: [
-                            FadeInDownBig(
-                              delay: const Duration(milliseconds: 200),
+                            FadeInUpBig(
+                              duration: const Duration(milliseconds: 200),
                               child: Text(
                                 'Mayıs',
                                 style: AppTextStyles.subHeader,
@@ -79,8 +79,8 @@ class AppointmentsPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
 
-                            FadeInDownBig(
-                              delay: const Duration(milliseconds: 250),
+                            FadeInUpBig(
+                              duration: const Duration(milliseconds: 250),
                               child: Obx(
                                 () => DaySelector(
                                   days: controller.days,
@@ -95,8 +95,8 @@ class AppointmentsPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 26),
 
-                            FadeInDownBig(
-                              delay: const Duration(milliseconds: 300),
+                            FadeInUpBig(
+                              duration: const Duration(milliseconds: 300),
                               child: Text(
                                 'Sabah Saatleri',
                                 style: AppTextStyles.subHeader,
@@ -104,8 +104,8 @@ class AppointmentsPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
 
-                            FadeInDownBig(
-                              delay: const Duration(milliseconds: 350),
+                            FadeInUpBig(
+                              duration: const Duration(milliseconds: 350),
                               child: Obx(
                                 () => SlotBox(
                                   slots: controller.morningSlots,
@@ -119,8 +119,8 @@ class AppointmentsPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 27),
 
-                            FadeInDownBig(
-                              delay: const Duration(milliseconds: 400),
+                            FadeInUpBig(
+                              duration: const Duration(milliseconds: 400),
                               child: Text(
                                 'Öğlen Saatleri',
                                 style: AppTextStyles.subHeader,
@@ -128,8 +128,8 @@ class AppointmentsPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
 
-                            FadeInDownBig(
-                              delay: const Duration(milliseconds: 450),
+                            FadeInUpBig(
+                              duration: const Duration(milliseconds: 450),
                               child: Obx(
                                 () => SlotBox(
                                   slots: controller.afternoonSlots,
@@ -143,8 +143,8 @@ class AppointmentsPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 44),
 
-                            FadeInDownBig(
-                              delay: const Duration(milliseconds: 500),
+                            FadeInUpBig(
+                              duration: const Duration(milliseconds: 500),
                               child: BookingButton(
                                 onPressed:
                                     () => Get.to(

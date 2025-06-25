@@ -34,14 +34,14 @@ class HomePage extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      FadeInDownBig(
-                        delay: const Duration(milliseconds: 200),
+                      FadeInUpBig(
+                        duration: const Duration(milliseconds: 200),
                         child:  HomeHeader(),
                       ),
                       SizedBox(height: 16.h),
 
-                      FadeInDownBig(
-                        delay: const Duration(milliseconds: 250),
+                      FadeInUpBig(
+                        duration: const Duration(milliseconds: 250),
                         child: Obx(
                           () => Text(
                             ctl.statusText.value,
@@ -57,8 +57,8 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
 
-                FadeInDownBig(
-                  delay: const Duration(milliseconds: 300),
+                FadeInUpBig(
+                  duration: const Duration(milliseconds: 300),
                   child: Group161(),
                 ),
 

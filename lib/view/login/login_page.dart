@@ -19,8 +19,8 @@ class LoginPage extends StatelessWidget {
 
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: const BackButton(color: AppColors.white),
@@ -40,8 +40,8 @@ class LoginPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 250),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 250),
                 child: CustomTextField(
                   iconSvgPath: 'assets/icons/ic_email.svg',
                   label: 'E-posta',
@@ -50,8 +50,8 @@ class LoginPage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 300),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 300),
                 child: CustomTextField(
                   iconSvgPath: 'assets/icons/ic_lock.svg',
                   label: 'Şifre',
@@ -62,8 +62,8 @@ class LoginPage extends StatelessWidget {
               ),
               const SizedBox(height: 3),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 350),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 350),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -87,8 +87,8 @@ class LoginPage extends StatelessWidget {
               ),
               const SizedBox(height: 42),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 400),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 400),
                 child: RoundedButton(
                   label: 'Giriş Yap',
                   backgroundColor: AppColors.primary,

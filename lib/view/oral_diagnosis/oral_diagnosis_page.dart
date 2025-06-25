@@ -33,8 +33,8 @@ class OralDiagnosisPage extends StatelessWidget {
 
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: const BackButton(color: AppColors.white),
@@ -52,8 +52,8 @@ class OralDiagnosisPage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: Column(
           children: [
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 250),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 250),
               child: Stack(
                 alignment: Alignment.center,
                 children: [
@@ -80,8 +80,8 @@ class OralDiagnosisPage extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 300),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 300),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
@@ -108,8 +108,8 @@ class OralDiagnosisPage extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 350),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 350),
               child: Stack(
                 alignment: Alignment.center,
                 children: [
@@ -136,8 +136,8 @@ class OralDiagnosisPage extends StatelessWidget {
 
             const SizedBox(height: 36),
 
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 400),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 400),
               child: const Legend(),
             ),
           ],

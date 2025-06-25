@@ -23,8 +23,8 @@ class EditProfilePage extends StatelessWidget {
 
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: const BackButton(color: AppColors.whiteFFFFFF),
@@ -40,79 +40,79 @@ class EditProfilePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 250),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 250),
                 child: const SizedBox(height: 18),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 300),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 300),
                 child: const ProfileImagePicker(),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 350),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 350),
                 child: const SizedBox(height: 13),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 400),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 400),
                 child: const FormFieldItem(
                   assetIcon: 'assets/icons/ic_person.svg',
                   label: 'Ad Soyad',
                 ),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 450),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 450),
                 child: const SizedBox(height: 16),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 500),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 500),
                 child: const FormFieldItem(
                   assetIcon: 'assets/icons/ic_phone.svg',
                   label: 'Telefon Numarasi',
                 ),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 550),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 550),
                 child: const SizedBox(height: 16),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 600),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 600),
                 child: const PasswordFieldItem(),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 650),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 650),
                 child: const SizedBox(height: 16),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 700),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 700),
                 child: const GenderSelector(),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 750),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 750),
                 child: const SizedBox(height: 16),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 800),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 800),
                 child: const DatePickerField(),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 850),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 850),
                 child: const SizedBox(height: 29),
               ),
 
-              FadeInDownBig(
-                delay: const Duration(milliseconds: 900),
+              FadeInUpBig(
+                duration: const Duration(milliseconds: 900),
                 child: const SaveButton(),
               ),
             ],

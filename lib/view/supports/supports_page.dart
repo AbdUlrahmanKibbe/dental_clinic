@@ -18,8 +18,8 @@ class SupportsPage extends StatelessWidget {
       // 1️⃣ AppBar بحركة دخول
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             leading: const BackButton(color: AppColors.white),
@@ -40,8 +40,8 @@ class SupportsPage extends StatelessWidget {
             itemBuilder: (_, idx) {
               // لكل بطاقة تأخير مختلف يبدأ من 250ms ويزيد 50ms لكل idx
               final delayMs = 250 + idx * 50;
-              return FadeInDownBig(
-                delay: Duration(milliseconds: delayMs),
+              return FadeInUpBig(
+                duration: Duration(milliseconds: delayMs),
                 child: SupportCard(index: idx),
               );
             },

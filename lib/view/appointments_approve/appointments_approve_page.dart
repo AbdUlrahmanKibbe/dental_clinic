@@ -32,8 +32,8 @@ class AppointmentsApprovePage extends StatelessWidget {
           Positioned(
             top: -5,
             left: 110,
-            child: FadeInDownBig(
-              delay: const Duration(milliseconds: 200),
+            child: FadeInUpBig(
+              duration: const Duration(milliseconds: 200),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(15),
                 child: Image.asset(
@@ -66,8 +66,8 @@ class AppointmentsApprovePage extends StatelessWidget {
                       vertical: 15,
                     ),
                     children: [
-                      FadeInDownBig(
-                        delay: const Duration(milliseconds: 250),
+                      FadeInUpBig(
+                        duration: const Duration(milliseconds: 250),
                         child: Center(
                           child: IconWithHandle(
                             barWidth: 60,
@@ -78,13 +78,13 @@ class AppointmentsApprovePage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      FadeInDownBig(
-                        delay: const Duration(milliseconds: 300),
+                      FadeInUpBig(
+                        duration: const Duration(milliseconds: 300),
                         child: const ApprovalMessage(),
                       ),
                       const SizedBox(height: 138),
-                      FadeInDownBig(
-                        delay: const Duration(milliseconds: 350),
+                      FadeInUpBig(
+                        duration: const Duration(milliseconds: 350),
                         child: ConfirmButton(onPressed: controller.onConfirm),
                       ),
                     ],

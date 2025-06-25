@@ -21,8 +21,8 @@ class PrivacySecurityPage extends StatelessWidget {
 
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: FadeInDownBig(
-          delay: const Duration(milliseconds: 200),
+        child: FadeInUpBig(
+          duration: const Duration(milliseconds: 200),
           child: AppBar(
             backgroundColor: AppColors.primary,
             title: Text('Gizlilik ve Güvenlik', style: AppTextStyles.header),
@@ -41,8 +41,8 @@ class PrivacySecurityPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            FadeInDownBig(
-              delay: const Duration(milliseconds: 220),
+            FadeInUpBig(
+              duration: const Duration(milliseconds: 220),
               child: Padding(
                 padding: EdgeInsets.only(bottom: 32.h),
                 child: Center(
@@ -59,8 +59,8 @@ class PrivacySecurityPage extends StatelessWidget {
             ),
 
             for (var i = 0; i < controller.sections.length; i++)
-              FadeInDownBig(
-                delay: Duration(milliseconds: 250 + i * 50),
+              FadeInUpBig(
+                duration: Duration(milliseconds: 250 + i * 50),
                 child: InfoSection(
                   title: controller.sections[i].title,
                   paragraphs: controller.sections[i].paragraphs,
