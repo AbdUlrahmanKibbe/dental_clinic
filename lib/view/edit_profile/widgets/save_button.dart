@@ -1,9 +1,8 @@
-// lib/view/profile/widgets/save_button.dart
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/core/constants/app_text_styles.dart';
+import 'package:dental_clinic/view/edit_profile/controller/edit_profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_text_styles.dart';
-import '../controller/edit_profile_controller.dart';
 
 class SaveButton extends GetView<EditProfileController> {
   const SaveButton({Key? key}) : super(key: key);

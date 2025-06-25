@@ -1,23 +1,12 @@
-
 import 'package:get/get.dart';
 
 class OralDiagnosisController extends GetxController {
-  final selectedUpperTeeth  = <int>[].obs;
-  final selectedLowerTeeth  = <int>[].obs;
+  final selectedUpperTeeth = <int>[].obs;
+  final selectedLowerTeeth = <int>[].obs;
 
-  void toggleUpperTooth(int index) {
-    if (selectedUpperTeeth.contains(index)) {
-      selectedUpperTeeth.remove(index);
-    } else {
-      selectedUpperTeeth.add(index);
-    }
-  }
-
-  void toggleLowerTooth(int index) {
-    if (selectedLowerTeeth.contains(index)) {
-      selectedLowerTeeth.remove(index);
-    } else {
-      selectedLowerTeeth.add(index);
-    }
+  void toggleTooth(int id, bool isUpper) {
+    final list = isUpper ? selectedUpperTeeth : selectedLowerTeeth;
+    if (list.contains(id)) list.remove(id);
+    else list.add(id);
   }
 }

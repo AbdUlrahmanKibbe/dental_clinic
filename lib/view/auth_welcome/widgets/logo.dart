@@ -7,7 +7,7 @@ class Logo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SvgPicture.asset(
-      'assets/images/logo.svg',
+      'assets/images/logo-mezial.svg',
       width: 175,
       height: 190,
       fit: BoxFit.contain,

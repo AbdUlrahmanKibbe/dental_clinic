@@ -1,5 +1,7 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
+import 'package:dental_clinic/view/navigation/controller/navigation_controller.dart';
 import 'package:dental_clinic/view/notification/controller/notification_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -10,18 +12,45 @@ class NotificationPage extends GetView<NotificationController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: AppColors.primary,
-        title: Text(
-          'Bildirimler',
-          style: AppTextStyles.header.copyWith(color: AppColors.white),
+    final navCtrl = Get.find<NavigationController>();
+
+    return Obx(() {
+      final tab = navCtrl.currentIndex.value;
+
+      final pageKey = ValueKey(tab);
+
+      return Scaffold(
+        backgroundColor: AppColors.background,
+
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(kToolbarHeight),
+          child: FadeInDownBig(
+            key: pageKey, 
+            delay: const Duration(milliseconds: 200),
+            child: AppBar(
+              automaticallyImplyLeading: false,
+              backgroundColor: AppColors.primary,
+              title: FadeInDownBig(
+                key: pageKey, 
+                delay: const Duration(milliseconds: 250),
+                child: Text(
+                  'Bildirimler',
+                  style: AppTextStyles.header.copyWith(color: AppColors.white),
+                ),
+              ),
+              centerTitle: true,
+            ),
+          ),
         ),
-        centerTitle: true,
-      ),
-      body: const SafeArea(child: NotificationList()),
-    );
+
+        body: SafeArea(
+          child: FadeInDownBig(
+            key: pageKey, 
+            delay: const Duration(milliseconds: 300),
+            child: const NotificationList(),
+          ),
+        ),
+      );
+    });
   }
 }

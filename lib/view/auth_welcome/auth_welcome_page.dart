@@ -1,4 +1,5 @@
 
+import 'package:animate_do/animate_do.dart';
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +17,7 @@ class AuthWelcomePage extends StatelessWidget {
 
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [AppColors.primary, AppColors.secondaryGradient],
             begin: Alignment.topCenter,
@@ -29,25 +30,43 @@ class AuthWelcomePage extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Logo(),
+                FadeInDownBig(
+                  delay: const Duration(milliseconds: 200),
+                  child: const Logo(),
+                ),
+
                 const SizedBox(height: 131),
-                Text(
-                  'Ücretsiz hesap oluştur',
-                  style: AppTextStyles.welcomeTitle,
+
+                FadeInDownBig(
+                  delay: const Duration(milliseconds: 250),
+                  child: Text(
+                    'Ücretsiz hesap oluştur',
+                    style: AppTextStyles.welcomeTitle,
+                  ),
                 ),
+
                 const SizedBox(height: 50),
-                RoundedButton(
-                  label: 'Kayıt Ol',
-                  backgroundColor: AppColors.primary,
-                  textColor: AppColors.whiteFFFFFF,
-                  onPressed: controller.goToRegister,
+
+                FadeInDownBig(
+                  delay: const Duration(milliseconds: 300),
+                  child: RoundedButton(
+                    label: 'Kayıt Ol',
+                    backgroundColor: AppColors.primary,
+                    textColor: AppColors.whiteFFFFFF,
+                    onPressed: controller.goToRegister,
+                  ),
                 ),
+
                 const SizedBox(height: 22),
-                RoundedButton(
-                  label: 'Giriş Yap',
-                  backgroundColor: AppColors.whiteFFFFFF,
-                  textColor: AppColors.primary,
-                  onPressed: controller.goToLogin,
+
+                FadeInDownBig(
+                  delay: const Duration(milliseconds: 350),
+                  child: RoundedButton(
+                    label: 'Giriş Yap',
+                    backgroundColor: AppColors.whiteFFFFFF,
+                    textColor: AppColors.primary,
+                    onPressed: controller.goToLogin,
+                  ),
                 ),
               ],
             ),

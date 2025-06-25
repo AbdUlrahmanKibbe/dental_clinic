@@ -1,4 +1,4 @@
-
+import 'package:animate_do/animate_do.dart';
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -17,16 +17,24 @@ class ForgotPasswordPage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        leading: const BackButton(color: AppColors.white),
-        title: Text(
-          'Şifremi Unuttum',
-          style: AppTextStyles.header.copyWith(color: AppColors.white),
+
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: FadeInDownBig(
+          delay: const Duration(milliseconds: 200),
+          child: AppBar(
+            backgroundColor: AppColors.primary,
+            leading: const BackButton(color: AppColors.white),
+            title: Text(
+              'Şifremi Unuttum',
+              style: AppTextStyles.header.copyWith(color: AppColors.white),
+            ),
+            centerTitle: true,
+            elevation: 0,
+          ),
         ),
-        centerTitle: true,
-        elevation: 0,
       ),
+
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -34,41 +42,61 @@ class ForgotPasswordPage extends StatelessWidget {
             children: [
               const SizedBox(height: 64),
 
-              SvgPicture.asset(
-                'assets/images/logo.svg',
-                width: 50,
-                height: 50,
-                fit: BoxFit.contain,
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 250),
+                child: SvgPicture.asset(
+                  'assets/images/logo-mezial.svg',
+                  width: 50,
+                  height: 50,
+                  fit: BoxFit.contain,
+                ),
               ),
+
               const SizedBox(height: 28),
-              Text(
-                'Şifremi Unuttum',
-                style: const TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.text898A8D,
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 300),
+                child: const Text(
+                  'Şifremi Unuttum',
+                  style: TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text898A8D,
+                  ),
                 ),
               ),
 
               const SizedBox(height: 9),
 
-              Text(
-                'Aşağıya e-posta adresinizi girin',
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.text898A8D,
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 350),
+                child: const Text(
+                  'Aşağıya e-posta adresinizi girin',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.text898A8D,
+                  ),
                 ),
               ),
 
               const SizedBox(height: 59),
-              EmailTextField(),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 400),
+                child: const EmailTextField(),
+              ),
+
               const SizedBox(height: 46),
-              RoundedButton(
-                label: 'Şifre Yenile',
-                backgroundColor: AppColors.primary,
-                textColor: AppColors.white,
-                onPressed: controller.resetPassword,
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 450),
+                child: RoundedButton(
+                  label: 'Şifre Yenile',
+                  backgroundColor: AppColors.primary,
+                  textColor: AppColors.white,
+                  onPressed: controller.resetPassword,
+                ),
               ),
             ],
           ),

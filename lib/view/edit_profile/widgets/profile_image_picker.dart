@@ -1,8 +1,8 @@
 import 'dart:io';
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/view/edit_profile/controller/edit_profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../core/constants/app_colors.dart';
-import '../controller/edit_profile_controller.dart';
 
 class ProfileImagePicker extends GetView<EditProfileController> {
   const ProfileImagePicker({Key? key}) : super(key: key);
@@ -51,20 +51,19 @@ class ProfileImagePicker extends GetView<EditProfileController> {
                 }),
               ),
 
-              // أيقونة الكاميرا داخل شكل دائري
+              // أيقونة الكاميرا
               Positioned(
                 left: 43,
                 top: 102,
                 child: GestureDetector(
                   onTap: () {
-                    // لو حبيت تضيف اختيار صورة من المعرض
+                    controller.pickFromGallery();
                   },
                   child: SizedBox(
                     width: 36,
                     height: 36,
                     child: Stack(
                       children: [
-                        // الدائرة الخلفية
                         Positioned(
                           left: 0,
                           top: 0,
@@ -82,7 +81,6 @@ class ProfileImagePicker extends GetView<EditProfileController> {
                             ),
                           ),
                         ),
-                        // أيقونة الكاميرا داخل الدائرة
                         const Positioned(
                           left: 9,
                           top: 9,

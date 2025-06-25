@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -15,60 +16,86 @@ class PaymentsPage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        leading: const BackButton(color: AppColors.whiteFFFFFF),
-        title: Text(
-          'Ödemeler',
-          style: AppTextStyles.header.copyWith(color: AppColors.whiteFFFFFF),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: FadeInDownBig(
+          delay: const Duration(milliseconds: 200),
+          child: AppBar(
+            backgroundColor: AppColors.primary,
+            leading: const BackButton(color: AppColors.whiteFFFFFF),
+            title: Text(
+              'Ödemeler',
+              style: AppTextStyles.header.copyWith(
+                color: AppColors.whiteFFFFFF,
+              ),
+            ),
+            centerTitle: true,
+            elevation: 0,
+          ),
         ),
-        centerTitle: true,
-        elevation: 0,
       ),
       body: Padding(
         padding: const EdgeInsets.all(25),
         child: Column(
           children: [
-            Obx(
-              () => Card(
-                color: AppColors.whiteFFFFFF,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                elevation: 2,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 10,
-                    horizontal: 35,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Toplam Borç',
-                        style: AppTextStyles.subHeader.copyWith(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+            FadeInDownBig(
+              delay: const Duration(milliseconds: 250),
+              child: Obx(() {
+                final debt = ctrl.totalDebt.value;
+                final pressed = ctrl.isContainerPressed.value;
+                return GestureDetector(
+                  onTap: ctrl.toggleContainerPressed,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeInOut,
+                    padding: EdgeInsets.symmetric(
+                      vertical: pressed ? 20 : 10,
+                      horizontal: pressed ? 45 : 35,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.whiteFFFFFF,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: pressed ? 8 : 2,
+                          offset: Offset(0, pressed ? 4 : 1),
                         ),
-                      ),
-                      Center(
-                        child: TotalDebtCircle(amount: ctrl.totalDebt.value),
-                      ),
-                    ],
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Toplam Borç',
+                          style: AppTextStyles.subHeader.copyWith(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        Center(child: TotalDebtCircle(amount: debt)),
+                      ],
+                    ),
                   ),
-                ),
-              ),
+                );
+              }),
             ),
 
-            const SizedBox(height: 27),
+            FadeInDownBig(
+              delay: const Duration(milliseconds: 300),
+              child: const SizedBox(height: 27),
+            ),
 
-            Obx(
-              () => TogglePaymentsButtons(
-                showPending: ctrl.showPending.value,
-                onPending: ctrl.showPendingPayments,
-                onHistory: ctrl.showHistoryPayments,
+            FadeInDownBig(
+              delay: const Duration(milliseconds: 350),
+              child: Obx(
+                () => TogglePaymentsButtons(
+                  showPending: ctrl.showPending.value,
+                  onPending: ctrl.showPendingPayments,
+                  onHistory: ctrl.showHistoryPayments,
+                ),
               ),
             ),
           ],

@@ -23,18 +23,29 @@ class MainNavigationPage extends StatelessWidget {
     ProfilePage(),
   ];
 
-  @override
+   @override
   Widget build(BuildContext context) {
     final navCtrl = Get.put(NavigationController());
 
     return Obx(() {
+      final tab = navCtrl.currentIndex.value;
+
       return Scaffold(
-        body: IndexedStack(
-          index: navCtrl.currentIndex.value,
-          children: pages,
+        body: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          switchInCurve: Curves.easeOut,
+          switchOutCurve: Curves.easeIn,
+          transitionBuilder: (child, anim) =>
+              FadeTransition(opacity: anim, child: child),
+          child: IndexedStack(
+            key: ValueKey<int>(tab),
+            index: tab,
+            children: pages,
+          ),
         ),
+
         bottomNavigationBar: BottomNavBar(
-          currentIndex: navCtrl.currentIndex.value,
+          currentIndex: tab,
           onTap: navCtrl.changeTab,
         ),
       );

@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:dental_clinic/view/appointments/controller/appointments_controller.dart';
@@ -19,115 +20,145 @@ class AppointmentsPage extends StatelessWidget {
       backgroundColor: AppColors.primary,
       body: Stack(
         children: [
-          Stack(
-            children: [
-              Container(
-                width: double.infinity,
-                height: double.infinity,
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Color(0xFFA399FD), Color(0xFFCBC5FE)],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  ),
-                ),
+          // Background gradient
+          Container(
+            width: double.infinity,
+            height: double.infinity,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Color(0xFFA399FD), Color(0xFFCBC5FE)],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
               ),
-              Positioned(
-                left: 110,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
-                  child: Image.asset(
-                    'assets/images/doctor3.png',
-                    width: 280,
-                    height: 300,
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
+
+          // Doctor image with animation without altering position or size
           Positioned(
-            top: 230,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: SingleChildScrollView(
+            left: 110,
+            top: -5,
+            child: FadeInDownBig(
+              delay: const Duration(milliseconds: 150),
               child: ClipRRect(
+                borderRadius: BorderRadius.circular(15),
+                child: Image.asset(
+                  'assets/images/doctor3.png',
+                  width: 280,
+                  height: 280,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+          ),
+
+          // Draggable sheet with animated content
+          DraggableScrollableSheet(
+            initialChildSize: 0.7,
+            minChildSize: 0.7,
+            maxChildSize: 1.0,
+            builder: (context, scrollController) {
+              return ClipRRect(
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(44),
                 ),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 26),
                   color: const Color(0XFFF6F6F6),
+                  padding: const EdgeInsets.symmetric(horizontal: 26),
                   child: GetBuilder<AppointmentsController>(
                     builder:
-                        (_) => Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        (_) => ListView(
+                          controller: scrollController,
+                          padding: const EdgeInsets.only(top: 20, bottom: 30),
                           children: [
-                            const SizedBox(height: 20),
-                            Text('Mayıs', style: AppTextStyles.subHeader),
+                            FadeInDownBig(
+                              delay: const Duration(milliseconds: 200),
+                              child: Text(
+                                'Mayıs',
+                                style: AppTextStyles.subHeader,
+                              ),
+                            ),
                             const SizedBox(height: 12),
 
-                            Obx(
-                              () => DaySelector(
-                                days: controller.days,
-                                selectedIndex:
-                                    controller.selectedDayIndex.value,
-                                onDaySelected:
-                                    (idx) =>
-                                        controller.selectedDayIndex.value = idx,
+                            FadeInDownBig(
+                              delay: const Duration(milliseconds: 250),
+                              child: Obx(
+                                () => DaySelector(
+                                  days: controller.days,
+                                  selectedIndex:
+                                      controller.selectedDayIndex.value,
+                                  onDaySelected:
+                                      (idx) =>
+                                          controller.selectedDayIndex.value =
+                                              idx,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 26),
 
-                            Text(
-                              'Sabah Saatleri',
-                              style: AppTextStyles.subHeader,
+                            FadeInDownBig(
+                              delay: const Duration(milliseconds: 300),
+                              child: Text(
+                                'Sabah Saatleri',
+                                style: AppTextStyles.subHeader,
+                              ),
                             ),
                             const SizedBox(height: 12),
 
-                            Obx(
-                              () => SlotBox(
-                                slots: controller.morningSlots,
-                                selected: controller.selectedTimeSlot.value,
-                                onSelect:
-                                    (slot) =>
-                                        controller.selectedTimeSlot.value =
-                                            slot,
+                            FadeInDownBig(
+                              delay: const Duration(milliseconds: 350),
+                              child: Obx(
+                                () => SlotBox(
+                                  slots: controller.morningSlots,
+                                  selected: controller.selectedTimeSlot.value,
+                                  onSelect:
+                                      (slot) =>
+                                          controller.selectedTimeSlot.value =
+                                              slot,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 27),
 
-                            Text(
-                              'Öğlen Saatleri',
-                              style: AppTextStyles.subHeader,
+                            FadeInDownBig(
+                              delay: const Duration(milliseconds: 400),
+                              child: Text(
+                                'Öğlen Saatleri',
+                                style: AppTextStyles.subHeader,
+                              ),
                             ),
                             const SizedBox(height: 12),
 
-                            Obx(
-                              () => SlotBox(
-                                slots: controller.afternoonSlots,
-                                selected: controller.selectedTimeSlot.value,
-                                onSelect:
-                                    (slot) =>
-                                        controller.selectedTimeSlot.value =
-                                            slot,
+                            FadeInDownBig(
+                              delay: const Duration(milliseconds: 450),
+                              child: Obx(
+                                () => SlotBox(
+                                  slots: controller.afternoonSlots,
+                                  selected: controller.selectedTimeSlot.value,
+                                  onSelect:
+                                      (slot) =>
+                                          controller.selectedTimeSlot.value =
+                                              slot,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 44),
 
-                            BookingButton(
-                              onPressed: () {
-                                Get.to(() => const AppointmentsApprovePage());
-                              },
+                            FadeInDownBig(
+                              delay: const Duration(milliseconds: 500),
+                              child: BookingButton(
+                                onPressed:
+                                    () => Get.to(
+                                      () => const AppointmentsApprovePage(),
+                                    ),
+                              ),
                             ),
                             const SizedBox(height: 29),
                           ],
                         ),
                   ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ],
       ),

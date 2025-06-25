@@ -12,6 +12,9 @@ abstract class AppRoutes {
   static const String chat = '/chat';
   static const String payments = '/payments';
   static const String oralDiagnosis     = '/oral-diagnosis';
-  static const String galeri     = '/galeri';
   static const String odemeler     = '/odemeler';
+  static const coupon = '/coupon';
+  static const privacypolicy = '/privacypolicy';
+
+  
 }

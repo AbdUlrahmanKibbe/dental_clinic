@@ -1,9 +1,9 @@
-
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/view/supports/controller/supports_controller.dart';
 import 'package:dental_clinic/view/supports/widgets/support_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:animate_do/animate_do.dart'; // ← استيراد الحزمة
 
 class SupportsPage extends StatelessWidget {
   const SupportsPage({super.key});
@@ -14,18 +14,39 @@ class SupportsPage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        leading: const BackButton(color: AppColors.white),
-        title: const Text('Destek', style: TextStyle(color: AppColors.white)),
-        centerTitle: true,
+
+      // 1️⃣ AppBar بحركة دخول
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: FadeInDownBig(
+          delay: const Duration(milliseconds: 200),
+          child: AppBar(
+            backgroundColor: AppColors.primary,
+            leading: const BackButton(color: AppColors.white),
+            title: const Text(
+              'Destek',
+              style: TextStyle(color: AppColors.white),
+            ),
+            centerTitle: true,
+          ),
+        ),
       ),
+
       body: SafeArea(
-        child: Obx(() => ListView.builder(
-          padding: const EdgeInsets.all(16),
-          itemCount: ctrl.supports.length,
-          itemBuilder: (_, idx) => SupportCard(index: idx),
-        )),
+        child: Obx(
+          () => ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: ctrl.supports.length,
+            itemBuilder: (_, idx) {
+              // لكل بطاقة تأخير مختلف يبدأ من 250ms ويزيد 50ms لكل idx
+              final delayMs = 250 + idx * 50;
+              return FadeInDownBig(
+                delay: Duration(milliseconds: delayMs),
+                child: SupportCard(index: idx),
+              );
+            },
+          ),
+        ),
       ),
     );
   }

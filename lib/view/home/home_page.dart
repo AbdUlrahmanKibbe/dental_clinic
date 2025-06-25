@@ -1,4 +1,4 @@
-
+import 'package:animate_do/animate_do.dart'; 
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/view/home/controller/home_controller.dart';
 import 'package:dental_clinic/view/home/widgets/action_button.dart';
@@ -29,27 +29,39 @@ class HomePage extends StatelessWidget {
             Column(
               children: [
                 SizedBox(height: 24.h),
+
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      HomeHeader(),
+                      FadeInDownBig(
+                        delay: const Duration(milliseconds: 200),
+                        child:  HomeHeader(),
+                      ),
                       SizedBox(height: 16.h),
-                      Obx(
-                        () => Text(
-                          ctl.statusText.value,
-                          style: TextStyle(
-                            fontSize: 20.sp,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.textA6A3B8,
+
+                      FadeInDownBig(
+                        delay: const Duration(milliseconds: 250),
+                        child: Obx(
+                          () => Text(
+                            ctl.statusText.value,
+                            style: TextStyle(
+                              fontSize: 20.sp,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.textA6A3B8,
+                            ),
                           ),
                         ),
                       ),
                     ],
                   ),
                 ),
-                SizedBox(height: 50.h),
-                Group161(),
+
+                FadeInDownBig(
+                  delay: const Duration(milliseconds: 300),
+                  child: Group161(),
+                ),
+
                 SizedBox(height: 23.h),
               ],
             ),

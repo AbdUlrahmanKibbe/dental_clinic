@@ -1,5 +1,3 @@
-
-
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:dental_clinic/view/edit_profile/controller/edit_profile_controller.dart';
@@ -11,6 +9,7 @@ import 'package:dental_clinic/view/edit_profile/widgets/profile_image_picker.dar
 import 'package:dental_clinic/view/edit_profile/widgets/save_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:animate_do/animate_do.dart'; 
 
 class EditProfilePage extends StatelessWidget {
   const EditProfilePage({super.key});
@@ -21,39 +20,101 @@ class EditProfilePage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        leading: const BackButton(color: AppColors.whiteFFFFFF),
-        title: Text('Edit profile', style: AppTextStyles.header),
-        centerTitle: true,
+
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: FadeInDownBig(
+          delay: const Duration(milliseconds: 200),
+          child: AppBar(
+            backgroundColor: AppColors.primary,
+            leading: const BackButton(color: AppColors.whiteFFFFFF),
+            title: Text('Edit profile', style: AppTextStyles.header),
+            centerTitle: true,
+          ),
+        ),
       ),
+
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: const [
-              SizedBox(height: 18),
-              ProfileImagePicker(),
-              SizedBox(height: 13),
-              FormFieldItem(
-                assetIcon: 'assets/icons/ic_person.svg',
-                label: 'Ad Soyad',
+            children: [
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 250),
+                child: const SizedBox(height: 18),
               ),
-              SizedBox(height: 16),
-              FormFieldItem(
-                assetIcon: 'assets/icons/ic_phone.svg',
-                label: 'Telefon Numarasi',
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 300),
+                child: const ProfileImagePicker(),
               ),
-              SizedBox(height: 16),
-              PasswordFieldItem(),
-              SizedBox(height: 16),
-              GenderSelector(),
-              SizedBox(height: 16),
-              DatePickerField(),
-              SizedBox(height: 29),
-              SaveButton(),
-              SizedBox(height: 5),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 350),
+                child: const SizedBox(height: 13),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 400),
+                child: const FormFieldItem(
+                  assetIcon: 'assets/icons/ic_person.svg',
+                  label: 'Ad Soyad',
+                ),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 450),
+                child: const SizedBox(height: 16),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 500),
+                child: const FormFieldItem(
+                  assetIcon: 'assets/icons/ic_phone.svg',
+                  label: 'Telefon Numarasi',
+                ),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 550),
+                child: const SizedBox(height: 16),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 600),
+                child: const PasswordFieldItem(),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 650),
+                child: const SizedBox(height: 16),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 700),
+                child: const GenderSelector(),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 750),
+                child: const SizedBox(height: 16),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 800),
+                child: const DatePickerField(),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 850),
+                child: const SizedBox(height: 29),
+              ),
+
+              FadeInDownBig(
+                delay: const Duration(milliseconds: 900),
+                child: const SaveButton(),
+              ),
             ],
           ),
         ),

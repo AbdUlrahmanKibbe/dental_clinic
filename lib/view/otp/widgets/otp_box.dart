@@ -31,6 +31,7 @@ class OtpBox extends StatelessWidget {
         focusNode: focusNode,
         autofocus: autoFocus,
         textAlign: TextAlign.center,
+        textAlignVertical: TextAlignVertical.center,
         keyboardType: TextInputType.number,
         style: AppTextStyles.header.copyWith(color: AppColors.textA6A3B8),
         maxLength: 1,
@@ -39,12 +40,13 @@ class OtpBox extends StatelessWidget {
           counterText: '',
           filled: true,
           fillColor: AppColors.whiteFFFFFF,
+          contentPadding: EdgeInsets.zero,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(8.r),
             borderSide: BorderSide(color: AppColors.primary, width: 2),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(8.r),
             borderSide: BorderSide(color: AppColors.primary, width: 2),
           ),
         ),
