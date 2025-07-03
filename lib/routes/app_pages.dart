@@ -1,19 +1,24 @@
-
-import 'package:dental_clinic/view/auth_welcome/auth_welcome_page.dart';
-import 'package:dental_clinic/view/chat/chat_page.dart';
-import 'package:dental_clinic/view/coupons/coupons_page.dart';
-import 'package:dental_clinic/view/doctor/doctor_page.dart';
-import 'package:dental_clinic/view/edit_profile/edit_profile_page.dart';
-import 'package:dental_clinic/view/forgot_password/forgot_password_page.dart';
-import 'package:dental_clinic/view/login/login_page.dart';
-import 'package:dental_clinic/view/navigation/main_navigation_page.dart';
-import 'package:dental_clinic/view/oral_diagnosis/oral_diagnosis_page.dart';
-import 'package:dental_clinic/view/otp/otp_page.dart';
-import 'package:dental_clinic/view/password_reset/password_reset_page.dart';
-import 'package:dental_clinic/view/payments/payments_page.dart';
-import 'package:dental_clinic/view/privacy_policy/privacy_policy_page.dart';
-import 'package:dental_clinic/view/register/register_page.dart';
-import 'package:dental_clinic/view/supports/supports_page.dart';
+import 'package:dental_clinic/view/doctor/appointments_create/appointment_create_page.dart';
+import 'package:dental_clinic/view/doctor/appointmentss/doctor_appointments_page.dart';
+import 'package:dental_clinic/view/doctor/home/doctor_home_page.dart';
+import 'package:dental_clinic/view/doctor/patient_profile/patient_profile_page.dart';
+import 'package:dental_clinic/view/doctor/patients/patients_page.dart';
+import 'package:dental_clinic/view/doctor/reports/reports_page.dart';
+import 'package:dental_clinic/view/patint/auth_welcome/auth_welcome_page.dart';
+import 'package:dental_clinic/view/patint/chat/chat_page.dart';
+import 'package:dental_clinic/view/patint/coupons/coupons_page.dart';
+import 'package:dental_clinic/view/patint/doctor/doctor_page.dart';
+import 'package:dental_clinic/view/patint/edit_profile/edit_profile_page.dart';
+import 'package:dental_clinic/view/patint/forgot_password/forgot_password_page.dart';
+import 'package:dental_clinic/view/patint/login/login_page.dart';
+import 'package:dental_clinic/view/patint/navigation/main_navigation_page.dart';
+import 'package:dental_clinic/view/patint/oral_diagnosis/oral_diagnosis_page.dart';
+import 'package:dental_clinic/view/patint/otp/otp_page.dart';
+import 'package:dental_clinic/view/patint/password_reset/password_reset_page.dart';
+import 'package:dental_clinic/view/patint/payments/payments_page.dart';
+import 'package:dental_clinic/view/patint/privacy_policy/privacy_policy_page.dart';
+import 'package:dental_clinic/view/patint/register/register_page.dart';
+import 'package:dental_clinic/view/patint/supports/supports_page.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 
 import 'app_routes.dart';
@@ -36,5 +41,11 @@ class AppPages {
     GetPage(name: AppRoutes.coupon,page: () => const CouponsPage(),),
     GetPage(name: AppRoutes.privacypolicy,page: () =>  PrivacySecurityPage(),),
 
+    GetPage(name: AppRoutes.doctorhome,page: () => DoctorHomePage(),),
+    GetPage(name: AppRoutes.doctorappointments,page: () => const DoctorAppointmentsPage(),),
+    GetPage(name: AppRoutes.appointmentCreate,page: () => const AppointmentCreatePage(),),
+    GetPage(name: AppRoutes.patients,page: () => const PatientsPage(),),
+    GetPage(name: AppRoutes.patientProfile,page: () => const PatientProfilePage(),),
+     GetPage(name: AppRoutes.reports,page: () =>  ReportsPage(),),
   ];
 }

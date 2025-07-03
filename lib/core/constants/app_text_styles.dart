@@ -22,17 +22,29 @@ class AppTextStyles {
   );
 
   static const TextStyle button = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.w600,
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
     color: AppColors.whiteFFFFFF,
     fontFamily: 'Nunito',
   );
 
-    static TextStyle inputHint = TextStyle(
+  static TextStyle inputHint = TextStyle(
     fontSize: 16.sp,
     color: AppColors.grey600,
     fontWeight: FontWeight.w500,
   );
 
-  static TextStyle body = TextStyle(fontSize: 14.sp, color: AppColors.textDark);
+  static TextStyle inputHintDoc = TextStyle(
+    fontSize: 16.sp,
+    color: AppColors.gray60,
+    fontWeight: FontWeight.w400,
+  );
+
+  static const TextStyle body = TextStyle(
+    fontSize: 14,
+    fontFamily: 'Nunito',
+    height: 1.2,
+    letterSpacing: -0.24,
+    fontWeight: FontWeight.w600,
+  );
 }

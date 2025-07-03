@@ -14,7 +14,15 @@ abstract class AppRoutes {
   static const String oralDiagnosis     = '/oral-diagnosis';
   static const String odemeler     = '/odemeler';
   static const coupon = '/coupon';
-  static const privacypolicy = '/privacypolicy';
+  static const privacypolicy = '/privacypolicy';  
+  static const doctorhome = '/doctorhome';
+  static const doctorappointments = '/doctorappointments';
+  static const appointmentCreate = '/appointment-create';
+  static const patients = '/patients';
+    static const patientProfile = '/patient-profile';
+    static const reports = '/reports';
+
+
 
   
 }
