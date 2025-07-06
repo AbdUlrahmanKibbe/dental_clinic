@@ -21,8 +21,8 @@ abstract class AppRoutes {
   static const patients = '/patients';
     static const patientProfile = '/patient-profile';
     static const reports = '/reports';
-
-
-
+    static const tasks = '/tasks';
+    static const add_tasks = '/add_tasks';
+    static const assistants = '/assistants';
   
 }

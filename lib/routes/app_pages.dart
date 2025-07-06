@@ -1,9 +1,12 @@
 import 'package:dental_clinic/view/doctor/appointments_create/appointment_create_page.dart';
 import 'package:dental_clinic/view/doctor/appointmentss/doctor_appointments_page.dart';
+import 'package:dental_clinic/view/doctor/assistants/assistants_page.dart';
 import 'package:dental_clinic/view/doctor/home/doctor_home_page.dart';
 import 'package:dental_clinic/view/doctor/patient_profile/patient_profile_page.dart';
 import 'package:dental_clinic/view/doctor/patients/patients_page.dart';
 import 'package:dental_clinic/view/doctor/reports/reports_page.dart';
+import 'package:dental_clinic/view/doctor/tasks/tasks_page.dart';
+import 'package:dental_clinic/view/doctor/tasks_add/add_task_page.dart';
 import 'package:dental_clinic/view/patint/auth_welcome/auth_welcome_page.dart';
 import 'package:dental_clinic/view/patint/chat/chat_page.dart';
 import 'package:dental_clinic/view/patint/coupons/coupons_page.dart';
@@ -47,5 +50,8 @@ class AppPages {
     GetPage(name: AppRoutes.patients,page: () => const PatientsPage(),),
     GetPage(name: AppRoutes.patientProfile,page: () => const PatientProfilePage(),),
      GetPage(name: AppRoutes.reports,page: () =>  ReportsPage(),),
+     GetPage(name: AppRoutes.tasks,page: () => const TasksPage(),),
+     GetPage(name: AppRoutes.add_tasks,page: () => const AddTaskPage(),),
+     GetPage(name: AppRoutes.assistants,page: () => const AssistantsPage(),),
   ];
 }

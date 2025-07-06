@@ -37,8 +37,6 @@ class AppColors {
   static const Color darkGray = Color(0xFF1F2937);
   static const Color gray60 = Color(0xFF4B5563);
 
-
-
   static const Color textPrimary = Color(0xFF333333); // رمادي داكن جداً
 
   /// لون النصوص الثانوية (الهينت، النصوص الوصفية)
@@ -50,9 +48,8 @@ class AppColors {
   /// لون الحدود للأزرار الثانوية والحقول
   static const Color border = Color(0xFFE0E0E0); // رمادي خفيف
 
-    /// لون الخطأ / الحالة «لم يُنفّذ»
+  /// لون الخطأ / الحالة «لم يُنفّذ»
   static const Color error = Color(0xFFFF0000);
 
-  static const Color divider = Color(0xFFD9D9D9);
-
+  static const Color divider = Color(0xFFE4E6E8);
 }

@@ -57,7 +57,7 @@ class ProfileImagePicker extends GetView<EditProfileController> {
                 top: 102,
                 child: GestureDetector(
                   onTap: () {
-                    controller.pickFromGallery();
+                    // controller.pickFromGallery();
                   },
                   child: SizedBox(
                     width: 36,

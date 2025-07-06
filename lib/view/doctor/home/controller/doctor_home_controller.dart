@@ -10,8 +10,8 @@ class DoctorHomeController extends GetxController {
         {'label': 'Randevular', 'svg': 'ic_calendar_today.svg'},
         {'label': 'Hastalar', 'svg': 'ic_patients.svg'},
         {'label': 'Raporlar', 'svg': 'ic_reports.svg'},
-        {'label': 'Stok', 'svg': 'ic_stock.svg'},
-        {'label': 'Randevular', 'svg': 'ic_inventory.svg'},
+        {'label': 'Görevler', 'svg': 'ic_stock.svg'},
+        {'label': 'Asistanlarım', 'svg': 'ic_inventory.svg'},
         {'label': 'Kuponlar', 'svg': 'ic_coupons.svg'},
       ].obs;
 
@@ -41,6 +41,12 @@ class DoctorHomeController extends GetxController {
         break;
       case 'Raporlar':
         Get.toNamed(AppRoutes.reports);
+        break;
+      case 'Görevler':
+        Get.toNamed(AppRoutes.tasks);
+        break;
+      case 'Asistanlarım':
+        Get.toNamed(AppRoutes.assistants);
         break;
       default:
         break;
