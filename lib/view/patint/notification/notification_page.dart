@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
+import 'package:dental_clinic/view/doctor/navigation/controller/navigation_controller.dart';
 import 'package:dental_clinic/view/patint/navigation/controller/navigation_controller.dart';
 import 'package:dental_clinic/view/patint/notification/controller/notification_controller.dart';
 import 'package:flutter/material.dart';
@@ -12,8 +13,11 @@ class NotificationPage extends GetView<NotificationController> {
 
   @override
   Widget build(BuildContext context) {
-    final navCtrl = Get.find<NavigationController>();
+dynamic navCtrl = Get.isRegistered<NavigationController>()
+    ? Get.find<NavigationController>()
+    : Get.find<DoctorNavigationController>();
 
+final tab = navCtrl.currentIndex.value;
     return Obx(() {
       final tab = navCtrl.currentIndex.value;
 

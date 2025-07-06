@@ -24,5 +24,8 @@ abstract class AppRoutes {
     static const tasks = '/tasks';
     static const add_tasks = '/add_tasks';
     static const assistants = '/assistants';
+
+    static const doctor_main_navigation = '/doctor_main_navigation';
+    
   
 }

@@ -13,6 +13,11 @@ class SupportsController extends GetxController {
       'datetime': '26-05-2025 | 14:30',
       'image': 'assets/images/specialist3.png',
     },
+      {
+      'name': 'Yaman Hafız',
+      'datetime': '26-05-2025 | 14:30',
+      'image': 'assets/images/img_profile1.png',
+    },
   ].obs;
 
 }

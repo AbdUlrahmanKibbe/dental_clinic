@@ -2,6 +2,7 @@ import 'package:dental_clinic/view/doctor/appointments_create/appointment_create
 import 'package:dental_clinic/view/doctor/appointmentss/doctor_appointments_page.dart';
 import 'package:dental_clinic/view/doctor/assistants/assistants_page.dart';
 import 'package:dental_clinic/view/doctor/home/doctor_home_page.dart';
+import 'package:dental_clinic/view/doctor/navigation/doctor_main_navigation_page.dart';
 import 'package:dental_clinic/view/doctor/patient_profile/patient_profile_page.dart';
 import 'package:dental_clinic/view/doctor/patients/patients_page.dart';
 import 'package:dental_clinic/view/doctor/reports/reports_page.dart';
@@ -14,7 +15,9 @@ import 'package:dental_clinic/view/patint/doctor/doctor_page.dart';
 import 'package:dental_clinic/view/patint/edit_profile/edit_profile_page.dart';
 import 'package:dental_clinic/view/patint/forgot_password/forgot_password_page.dart';
 import 'package:dental_clinic/view/patint/login/login_page.dart';
+import 'package:dental_clinic/view/patint/navigation/controller/navigation_controller.dart';
 import 'package:dental_clinic/view/patint/navigation/main_navigation_page.dart';
+import 'package:dental_clinic/view/patint/notification/controller/notification_controller.dart';
 import 'package:dental_clinic/view/patint/oral_diagnosis/oral_diagnosis_page.dart';
 import 'package:dental_clinic/view/patint/otp/otp_page.dart';
 import 'package:dental_clinic/view/patint/password_reset/password_reset_page.dart';
@@ -22,7 +25,7 @@ import 'package:dental_clinic/view/patint/payments/payments_page.dart';
 import 'package:dental_clinic/view/patint/privacy_policy/privacy_policy_page.dart';
 import 'package:dental_clinic/view/patint/register/register_page.dart';
 import 'package:dental_clinic/view/patint/supports/supports_page.dart';
-import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:get/get.dart';
 
 import 'app_routes.dart';
 
@@ -32,6 +35,7 @@ class AppPages {
     GetPage(name: AppRoutes.login, page: () => const LoginPage()),
     GetPage(name: AppRoutes.register, page: () => const RegisterPage()),
     GetPage(name: AppRoutes.navigation, page: () => MainNavigationPage()),
+
     GetPage(name: AppRoutes.forgotPassword,page: () => const ForgotPasswordPage(),),
     GetPage(name: AppRoutes.opt, page: () => OtpPage()),
     GetPage(name: AppRoutes.passwordReset, page: () => PasswordResetPage()),
@@ -53,5 +57,7 @@ class AppPages {
      GetPage(name: AppRoutes.tasks,page: () => const TasksPage(),),
      GetPage(name: AppRoutes.add_tasks,page: () => const AddTaskPage(),),
      GetPage(name: AppRoutes.assistants,page: () => const AssistantsPage(),),
+
+     GetPage(name: AppRoutes.doctor_main_navigation, page: () => DoctorMainNavigationPage()),
   ];
 }

@@ -4,7 +4,8 @@ import 'package:get/get.dart';
 
 class LoginController extends GetxController {
   void login() {
-    Get.toNamed(AppRoutes.navigation, arguments: 2);
+    // Get.toNamed(AppRoutes.navigation, arguments: 2);
+    Get.toNamed(AppRoutes.doctor_main_navigation);
     print('Login tapped');
   }
 

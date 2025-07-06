@@ -1,5 +1,5 @@
 
-import 'package:dental_clinic/view/doctor/home/doctor_home_page.dart';
+import 'package:dental_clinic/view/patint/appointments/appointments_page.dart';
 import 'package:dental_clinic/view/patint/home/home_page.dart';
 import 'package:dental_clinic/view/patint/notification/controller/notification_controller.dart';
 import 'package:dental_clinic/view/patint/notification/notification_page.dart';
@@ -14,12 +14,12 @@ class MainNavigationPage extends StatelessWidget {
   MainNavigationPage({super.key}) {
     Get.lazyPut<NotificationController>(() => NotificationController(), fenix: true);
     Get.lazyPut<ProfileController>(() => ProfileController(), fenix: true);
+    
   }
 
   final List<Widget> pages =  [
     HomePage(),
-        DoctorHomePage(),
-    // AppointmentsPage(),
+    AppointmentsPage(),
     NotificationPage(),
     ProfilePage(),
   ];
