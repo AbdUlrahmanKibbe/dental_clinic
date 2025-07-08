@@ -43,6 +43,9 @@ class PatientsPage extends StatelessWidget {
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: TextField(
+                  onTapOutside: (side) {
+                    FocusManager.instance.primaryFocus!.unfocus();
+                  },
                   onChanged: ctrl.search,
                   style: AppTextStyles.body,
                   decoration: InputDecoration(

@@ -86,6 +86,9 @@ class AddNoteButton extends StatelessWidget {
                       ),
                     ),
                     child: TextField(
+                      onTapOutside: (side) {
+                        FocusManager.instance.primaryFocus!.unfocus();
+                      },
                       controller: _noteController,
                       style: AppTextStyles.body.copyWith(
                         color: AppColors.textPrimary,

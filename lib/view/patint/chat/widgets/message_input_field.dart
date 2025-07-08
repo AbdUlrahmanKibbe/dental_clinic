@@ -24,6 +24,7 @@ class MessageInputField extends StatelessWidget {
           children: [
             Expanded(
               child: TextField(
+                
                 onTapOutside: (event) {
                   FocusManager.instance.primaryFocus!.unfocus();
                 },

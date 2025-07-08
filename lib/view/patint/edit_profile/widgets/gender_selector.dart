@@ -35,6 +35,9 @@ class GenderSelector extends GetView<EditProfileController> {
           ),
           const SizedBox(height: 12), // المسافة المطلوبة هنا
           TextFormField(
+            onTapOutside: (side) {
+              FocusManager.instance.primaryFocus!.unfocus();
+            },
             readOnly: true, // حقل فقط للعرض
             controller: TextEditingController(text: controller.gender.value)
               ..selection = TextSelection.collapsed(

@@ -1,4 +1,3 @@
-
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/routes/app_pages.dart';
 import 'package:dental_clinic/routes/app_routes.dart';
@@ -28,7 +27,7 @@ class MyApp extends StatelessWidget {
             fontFamily: 'Nunito',
           ),
           initialRoute: AppRoutes.authWelcome,
-          getPages: AppPages.routes, 
+          getPages: AppPages.routes,
         );
       },
     );

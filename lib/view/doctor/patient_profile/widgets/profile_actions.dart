@@ -14,15 +14,27 @@ class ProfileActions extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _ActionButton(icon: Icons.call, label: 'Ara', onTap: () {
-          _makePhoneCall(phoneNumber);
-        }),
-        _ActionButton(icon: Icons.notifications, label: 'Bildirim', onTap: () {
-          _showNotificationDialog(context);
-        }),
-        _ActionButton(icon: Icons.message, label: 'SMS', onTap: () {
-          _showSmsDialog(context, phoneNumber);
-        }),
+        _ActionButton(
+          icon: Icons.call,
+          label: 'Ara',
+          onTap: () {
+            _makePhoneCall(phoneNumber);
+          },
+        ),
+        _ActionButton(
+          icon: Icons.notifications,
+          label: 'Bildirim',
+          onTap: () {
+            _showNotificationDialog(context);
+          },
+        ),
+        _ActionButton(
+          icon: Icons.message,
+          label: 'SMS',
+          onTap: () {
+            _showSmsDialog(context, phoneNumber);
+          },
+        ),
       ],
     );
   }
@@ -44,8 +56,13 @@ class ProfileActions extends StatelessWidget {
       context: context,
       builder: (ctx) {
         return Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 24,
+            vertical: 24,
+          ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
             child: Column(
@@ -55,7 +72,10 @@ class ProfileActions extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Bildirim Gönder', style: AppTextStyles.header.copyWith(fontSize: 20)),
+                    Text(
+                      'Bildirim Gönder',
+                      style: AppTextStyles.header.copyWith(fontSize: 20),
+                    ),
                     IconButton(
                       icon: Icon(Icons.close, color: AppColors.textPrimary),
                       onPressed: () => Navigator.of(ctx).pop(),
@@ -64,22 +84,32 @@ class ProfileActions extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 TextField(
+                  onTapOutside: (side) {
+                    FocusManager.instance.primaryFocus!.unfocus();
+                  },
                   controller: titleController,
                   decoration: InputDecoration(
                     labelText: 'Başlık',
                     filled: true,
                     fillColor: AppColors.inputBackground,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
+                  onTapOutside: (side) {
+                    FocusManager.instance.primaryFocus!.unfocus();
+                  },
                   controller: descController,
                   decoration: InputDecoration(
                     labelText: 'Açıklama',
                     filled: true,
                     fillColor: AppColors.inputBackground,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
                   maxLines: 4,
                   textAlignVertical: TextAlignVertical.top,
@@ -89,7 +119,9 @@ class ProfileActions extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
                   onPressed: () {
                     final title = titleController.text.trim();
@@ -116,8 +148,13 @@ class ProfileActions extends StatelessWidget {
       context: context,
       builder: (ctx) {
         return Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 24,
+            vertical: 24,
+          ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
             child: Column(
@@ -127,7 +164,10 @@ class ProfileActions extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('SMS Gönder', style: AppTextStyles.header.copyWith(fontSize: 20)),
+                    Text(
+                      'SMS Gönder',
+                      style: AppTextStyles.header.copyWith(fontSize: 20),
+                    ),
                     IconButton(
                       icon: Icon(Icons.close, color: AppColors.textPrimary),
                       onPressed: () => Navigator.of(ctx).pop(),
@@ -136,12 +176,17 @@ class ProfileActions extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 TextField(
+                  onTapOutside: (side) {
+                    FocusManager.instance.primaryFocus!.unfocus();
+                  },
                   controller: smsController,
                   decoration: InputDecoration(
                     hintText: 'Mesajınızı yazın',
                     filled: true,
                     fillColor: AppColors.inputBackground,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
                   maxLines: 4,
                   textAlignVertical: TextAlignVertical.top,
@@ -151,7 +196,9 @@ class ProfileActions extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
                   onPressed: () async {
                     final message = smsController.text.trim();
@@ -180,7 +227,11 @@ class _ActionButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  const _ActionButton({required this.icon, required this.label, required this.onTap});
+  const _ActionButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {

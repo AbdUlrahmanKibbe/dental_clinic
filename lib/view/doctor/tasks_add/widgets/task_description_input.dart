@@ -22,6 +22,9 @@ class TaskDescriptionInput extends StatelessWidget {
         Stack(
           children: [
             TextField(
+              onTapOutside: (side) {
+                FocusManager.instance.primaryFocus!.unfocus();
+              },
               controller: ctrl.descriptionController,
               minLines: 7,
               maxLines: 8,

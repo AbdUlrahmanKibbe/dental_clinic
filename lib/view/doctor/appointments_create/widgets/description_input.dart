@@ -25,6 +25,9 @@ class DescriptionInput extends StatelessWidget {
         Stack(
           children: [
             TextField(
+              onTapOutside: (side) {
+                FocusManager.instance.primaryFocus!.unfocus();
+              },
               minLines: 7,
               maxLines: 8,
               onChanged: ctrl.setDescription,

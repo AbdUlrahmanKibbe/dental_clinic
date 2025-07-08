@@ -20,6 +20,9 @@ class TaskTitleField extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         TextField(
+          onTapOutside: (side) {
+            FocusManager.instance.primaryFocus!.unfocus();
+          },
           controller: ctrl.titleController,
           decoration: InputDecoration(
             hintText: 'Başlık',

@@ -35,6 +35,9 @@ class PasswordFieldItem extends GetView<EditProfileController> {
           ),
           const SizedBox(height: 12), // المسافة المطلوبة هنا
           TextField(
+            onTapOutside: (side) {
+              FocusManager.instance.primaryFocus!.unfocus();
+            },
             obscureText: !controller.showPassword.value,
             controller: TextEditingController(text: controller.password.value)
               ..selection = TextSelection.collapsed(
