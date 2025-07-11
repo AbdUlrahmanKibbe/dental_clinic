@@ -1,7 +1,7 @@
-// lib/view/doctor/tasks_add/widgets/task_assistant_selector.dart
+import 'package:dental_clinic/routes/app_routes.dart';
+import 'package:dental_clinic/view/doctor/tasks_add/controller/add_task_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../controller/add_task_controller.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:dental_clinic/core/constants/app_colors.dart';
 
@@ -9,7 +9,7 @@ class TaskAssistantSelector extends StatelessWidget {
   const TaskAssistantSelector({Key? key}) : super(key: key);
 
   @override
-  Widget build(BuildContext cts) {
+  Widget build(BuildContext context) {
     final ctrl = Get.find<AddTaskController>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -17,8 +17,11 @@ class TaskAssistantSelector extends StatelessWidget {
         Text('Asistan Seç', style: AppTextStyles.body.copyWith(color: AppColors.darkGray)),
         const SizedBox(height: 8),
         Obx(() => GestureDetector(
-          onTap: () {
-            // هنا افتح BottomSheet أو Dialog لاختيار assistant
+          onTap: () async {
+            final selected = await Get.toNamed(AppRoutes.assistants); 
+            if (selected != null && selected is String) {
+              ctrl.selectedAssistant.value = selected; 
+            }
           },
           child: Container(
             height: 48,

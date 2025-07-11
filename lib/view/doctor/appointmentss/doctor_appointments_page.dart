@@ -97,17 +97,19 @@ class DoctorAppointmentsPage extends StatelessWidget {
           Expanded(
             child: FadeInUpBig(
               duration: const Duration(milliseconds: 400),
-              child: Obx(() {
-                final slots = controller.filteredAppointments;
+              child: // داخل Expanded → FadeInUpBig → Obx:
+                  Obx(() {
+                final appts = controller.appointmentsMap;
+                final times = appts.keys.toList();
                 return ListView.separated(
                   padding: EdgeInsets.zero,
-                  itemCount: slots.length,
+                  itemCount: times.length,
                   separatorBuilder: (_, __) => const Divider(height: 1),
-                  itemBuilder:
-                      (_, i) => DoctorTimeSlotCard(
-                        time: slots[i]['time'],
-                        patient: slots[i]['name'],
-                      ),
+                  itemBuilder: (_, i) {
+                    final time = times[i];
+                    final patient = appts[time]!;
+                    return DoctorTimeSlotCard(time: time, patient: patient);
+                  },
                 );
               }),
             ),

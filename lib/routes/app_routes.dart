@@ -19,13 +19,16 @@ abstract class AppRoutes {
   static const doctorappointments = '/doctorappointments';
   static const appointmentCreate = '/appointment-create';
   static const patients = '/patients';
-    static const patientProfile = '/patient-profile';
-    static const reports = '/reports';
-    static const tasks = '/tasks';
-    static const add_tasks = '/add_tasks';
-    static const assistants = '/assistants';
+  static const patientProfile = '/patient-profile';
+  static const reports = '/reports';
+  static const tasks = '/tasks';
+  static const add_tasks = '/add_tasks';
+  static const assistants = '/assistants';
 
-    static const doctor_main_navigation = '/doctor_main_navigation';
+  static const doctor_main_navigation = '/doctor_main_navigation';
+  static const reportdetail = '/report_petail';
+  static const add_asistan = '/add_asistan';
     
   
+    
 }

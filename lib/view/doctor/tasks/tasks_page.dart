@@ -1,3 +1,4 @@
+import 'package:dental_clinic/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:animate_do/animate_do.dart';
@@ -24,6 +25,15 @@ class TasksPage extends StatelessWidget {
             title: Text('Görevler', style: AppTextStyles.header),
             iconTheme: IconThemeData(color: AppColors.whiteFFFFFF),
             centerTitle: true,
+            actions: [
+              IconButton(
+                iconSize: 30,
+                icon: const Icon(Icons.add, color: Colors.white),
+                onPressed: () {
+                  Get.toNamed(AppRoutes.add_asistan);
+                },
+              ),
+            ],
           ),
         ),
       ),

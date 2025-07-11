@@ -64,11 +64,7 @@ class AppointmentCreatePage extends StatelessWidget {
                 duration: const Duration(milliseconds: 400),
                 child: const RecurringOption(),
               ),
-              const SizedBox(height: 17),
-              FadeInUp(
-                duration: const Duration(milliseconds: 450),
-                child: const RecurringOption(),
-              ),
+
               const SizedBox(height: 22),
               FadeInUp(
                 duration: const Duration(milliseconds: 500),

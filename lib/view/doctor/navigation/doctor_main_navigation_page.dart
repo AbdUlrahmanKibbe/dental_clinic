@@ -16,7 +16,7 @@ class DoctorMainNavigationPage extends StatelessWidget {
 
   final List<Widget> pages = [
     DoctorHomePage(),
-    SupportsPage(),
+    const SupportsPage(customHeader: true),
     NotificationPage(),
   ];
 

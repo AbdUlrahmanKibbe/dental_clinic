@@ -7,7 +7,11 @@ class AppointmentCreateController extends GetxController {
   final description = ''.obs;
   final RxBool isRecurring = false.obs;
 
-  // العداد الجديد (الافتراضي يبدأ من 1 أسبوع)
+
+  // في AppointmentCreateController
+void pickPatient(String patientName) {
+  selectedPatient.value = patientName;
+}
  
 
   // void pickPatient(String patientName) => selectedPatient.value = patientName;

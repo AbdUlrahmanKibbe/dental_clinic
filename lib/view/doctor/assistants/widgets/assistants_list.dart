@@ -1,7 +1,6 @@
-// lib/view/doctor/assistants/widgets/assistants_list.dart
+import 'package:dental_clinic/view/doctor/assistants/controller/assistants_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../controller/assistants_controller.dart';
 import 'assistant_list_item.dart';
 
 class AssistantsList extends StatelessWidget {
@@ -23,7 +22,7 @@ class AssistantsList extends StatelessWidget {
             name: a['name']!,
             avatar: a['avatar']!,
             onTap: () {
-              // مثال: تحرير أو عرض تفاصيل
+              Get.back(result: a['name']);
             },
           );
         },

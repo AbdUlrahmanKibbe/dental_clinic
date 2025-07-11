@@ -1,7 +1,10 @@
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
+import 'package:dental_clinic/routes/app_routes.dart';
+import 'package:dental_clinic/view/doctor/reports/widgets/date_picker_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 void showFilterSheet(BuildContext context) {
   int selectedIndex = 2;
@@ -44,34 +47,50 @@ void showFilterSheet(BuildContext context) {
                 SizedBox(height: 24.h),
 
                 // زر اختيار التاريخ
-                Container(
-                  width: 234,
-                  height: 56.h,
-                  decoration: BoxDecoration(
-                    color: AppColors.selectedBg,
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(12),
-                      bottomRight: Radius.circular(12),
-                    ),
+                InkWell(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(12),
+                    bottomRight: Radius.circular(12),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        Icons.calendar_today,
-                        size: 20,
-                        color: AppColors.white,
+                  // داخل onTap للـ InkWell
+                  onTap: () {
+                    showDatePickerDialog(
+                      context,
+                      onRangeSelected: (start, end) {
+                        Navigator.of(context).pop();
+                      },
+                    );
+                  },
+
+                  child: Container(
+                    width: 234.w,
+                    height: 56.h,
+                    decoration: BoxDecoration(
+                      color: AppColors.selectedBg,
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        bottomRight: Radius.circular(12),
                       ),
-                      SizedBox(width: 8.w),
-                      Text(
-                        'Tarih aralığı seç',
-                        style: AppTextStyles.body.copyWith(
-                          fontSize: 18.sp,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.calendar_today,
+                          size: 20,
                           color: AppColors.white,
-                          fontWeight: FontWeight.w700,
                         ),
-                      ),
-                    ],
+                        SizedBox(width: 8.w),
+                        Text(
+                          'Tarih aralığı seç',
+                          style: AppTextStyles.body.copyWith(
+                            fontSize: 18.sp,
+                            color: AppColors.white,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
 
@@ -110,7 +129,7 @@ void showFilterSheet(BuildContext context) {
                         labels[index],
                         style: AppTextStyles.body.copyWith(
                           fontSize: 15.sp,
-                          color: AppColors.black, // ← لون أسود لكل النصوص
+                          color: AppColors.black,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -125,7 +144,9 @@ void showFilterSheet(BuildContext context) {
                   width: double.infinity,
                   height: 48.h,
                   child: ElevatedButton(
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: () {
+                      Get.toNamed(AppRoutes.reportdetail);
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       shape: RoundedRectangleBorder(

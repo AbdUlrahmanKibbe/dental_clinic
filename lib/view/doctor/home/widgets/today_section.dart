@@ -29,7 +29,7 @@ class TodaySection extends GetView<DoctorHomeController> {
             duration: Duration(milliseconds: 250 + index * 50),
             child: AppointmentCard(
               appt: appt,
-              onTap: () => controller.onAppointmentTap(appt),
+              onComplete: () => controller.onAppointmentTap(appt),
               onDelay: () => controller.onDelay(appt),
             ),
           );

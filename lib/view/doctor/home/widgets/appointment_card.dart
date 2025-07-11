@@ -4,14 +4,15 @@ import 'package:flutter/material.dart';
 
 class AppointmentCard extends StatelessWidget {
   final Map<String, dynamic> appt;
-  final VoidCallback onTap;
+  final VoidCallback onComplete;
   final VoidCallback onDelay;
 
   const AppointmentCard({
     required this.appt,
-    required this.onTap,
+    required this.onComplete,
     required this.onDelay,
-  });
+    Key? key,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,119 +22,137 @@ class AppointmentCard extends StatelessWidget {
     final time =
         '${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}';
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: double.infinity,
-        height: 125,
-        padding: const EdgeInsets.all(16),
-        margin: const EdgeInsets.symmetric(vertical: 8),
-        clipBehavior: Clip.antiAlias,
-        decoration: ShapeDecoration(
-          color: AppColors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+    return Container(
+      width: double.infinity,
+      height: 125,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      clipBehavior: Clip.antiAlias,
+      decoration: ShapeDecoration(
+        color: AppColors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shadows: const [
+          BoxShadow(
+            color: Color(0x050F172A),
+            blurRadius: 16,
+            offset: Offset(0, 8),
           ),
-          shadows: const [
-            BoxShadow(
-              color: Color(0x050F172A),
-              blurRadius: 16,
-              offset: Offset(0, 8),
-            ),
-            BoxShadow(
-              color: Color(0x070F172A),
-              blurRadius: 8,
-              offset: Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: ShapeDecoration(
-                    image: const DecorationImage(
-                      image: AssetImage('assets/images/img_profile.png'),
-                      fit: BoxFit.cover,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      side: BorderSide(width: 1, color: Color(0x280F172A)),
-                      borderRadius: BorderRadius.circular(92.25),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        '$formattedDate $time ÖÖ',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: const Color(0xFF4B5563),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        appt['patientName'],
-                        style: AppTextStyles.body.copyWith(
-                          fontSize: 16,
-                          color: AppColors.darkGray,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.centerRight,
-              child: Container(
-                width: double.infinity,
-                height: 32,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
-                clipBehavior: Clip.antiAlias,
+          BoxShadow(
+            color: Color(0x070F172A),
+            blurRadius: 8,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 48,
+                height: 48,
                 decoration: ShapeDecoration(
-                  color: const Color(0xFFFFF1F1),
+                  image: const DecorationImage(
+                    image: AssetImage('assets/images/img_profile.png'),
+                    fit: BoxFit.cover,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    side: BorderSide(width: 1, color: Color(0x280F172A)),
+                    borderRadius: BorderRadius.circular(92.25),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '$formattedDate  $time ÖÖ',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: const Color(0xFF4B5563),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      appt['patientName'],
+                      style: AppTextStyles.body.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.darkGray,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const Spacer(),
+          Row(
+            children: [
+              Expanded(
+                child: Material(
+                  color: const Color(0xFFC5BAFF),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
-                ),
-                child: Center(
-                  child: TextButton(
-                    onPressed: onDelay,
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: Size.zero,
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    child: Text(
-                      'Ertele',
-                      style: AppTextStyles.body.copyWith(
-                        fontSize: 14,
-                        color: const Color(0xFFF43F5E),
+                  child: InkWell(
+                    onTap: onComplete,
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      height: 32,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'Bitir',
+                        style: AppTextStyles.body.copyWith(
+                          fontSize: 14,
+                          color: AppColors.white,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Material(
+                  color: const Color(0xFFFFF1F1),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: InkWell(
+                    onTap: onDelay,
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      height: 32,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'Ertele',
+                        style: AppTextStyles.body.copyWith(
+                          fontSize: 14,
+                          color: const Color(0xFFF43F5E),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

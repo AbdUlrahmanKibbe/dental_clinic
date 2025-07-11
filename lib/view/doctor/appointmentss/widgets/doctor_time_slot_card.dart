@@ -60,7 +60,7 @@ class DoctorTimeSlotCard extends StatelessWidget {
               child: Text(
                 patient,
                 style: const TextStyle(
-                  color: AppColors.darkGray, 
+                  color: AppColors.darkGray,
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                 ),
