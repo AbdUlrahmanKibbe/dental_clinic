@@ -20,7 +20,8 @@ class _RecurringOptionState extends State<RecurringOption> {
           selected = !selected;
         });
       },
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
         height: 56,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: ShapeDecoration(
@@ -38,18 +39,19 @@ class _RecurringOptionState extends State<RecurringOption> {
               child: Text(
                 'YENILEYEN RANDEVU',
                 style: AppTextStyles.body.copyWith(
-                  color: selected ? AppColors.primary : AppColors.gray60,
+                  color: selected ? AppColors.white : AppColors.gray60,
                   letterSpacing: 1.2,
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
                 ),
               ),
             ),
-            Container(
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
               width: 24,
               height: 24,
               decoration: BoxDecoration(
-                color: selected ? AppColors.primary : Colors.transparent,
+                color: selected ? AppColors.primary : Colors.white,
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: selected ? AppColors.primary : const Color(0xFFD1D5DB),
