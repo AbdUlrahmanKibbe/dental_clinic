@@ -69,7 +69,10 @@ class DoctorAppointmentsPage extends StatelessWidget {
             duration: const Duration(milliseconds: 300),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Text('Temmuz', style: AppTextStyles.subHeader),
+              child: Text(
+                controller.currentMonthName,
+                style: AppTextStyles.subHeader,
+              ),
             ),
           ),
 

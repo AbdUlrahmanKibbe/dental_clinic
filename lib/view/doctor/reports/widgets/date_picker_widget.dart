@@ -20,7 +20,6 @@ class _DatePickerDesignState extends State<DatePickerDesign> {
         _displayedMonth.year,
         _displayedMonth.month - 1,
       );
-      _rangeStart = _rangeEnd = null;
     });
   }
 
@@ -30,7 +29,6 @@ class _DatePickerDesignState extends State<DatePickerDesign> {
         _displayedMonth.year,
         _displayedMonth.month + 1,
       );
-      _rangeStart = _rangeEnd = null;
     });
   }
 
@@ -50,6 +48,7 @@ class _DatePickerDesignState extends State<DatePickerDesign> {
             _rangeEnd != null &&
             widget.onRangeSelected != null) {
           widget.onRangeSelected!(_rangeStart!, _rangeEnd!);
+          Navigator.of(context).pop();
         }
       }
     });
@@ -88,152 +87,136 @@ class _DatePickerDesignState extends State<DatePickerDesign> {
               ),
             ],
           ),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Header
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 8.h,
-                  ),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: _prevMonth,
-                        child: Icon(
-                          Icons.chevron_left,
-                          color: Color(0xFF202860),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                child: Row(
+                  children: [
+                    GestureDetector(
+                      onTap: _prevMonth,
+                      child: Icon(Icons.chevron_left, color: Color(0xFF202860)),
+                    ),
+                    Expanded(
+                      child: Text(
+                        '${_monthName(_displayedMonth.month)} ${_displayedMonth.year}',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Color(0xFF0A1629),
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Expanded(
-                        child: Text(
-                          '${_monthName(_displayedMonth.month)} ${_displayedMonth.year}',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Color(0xFF0A1629),
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                    ),
+                    GestureDetector(
+                      onTap: _nextMonth,
+                      child: Icon(
+                        Icons.chevron_right,
+                        color: Color(0xFF202860),
                       ),
-                      GestureDetector(
-                        onTap: _nextMonth,
-                        child: Icon(
-                          Icons.chevron_right,
-                          color: Color(0xFF202860),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
+              ),
 
-                // Weekdays
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 4.h,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children:
-                        weekDays.map((d) {
-                          return Container(
-                            width: 40.w,
-                            height: 28.h,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFF4F9FD),
-                              borderRadius: BorderRadius.circular(7.r),
-                            ),
-                            child: Text(
-                              d,
-                              style: TextStyle(
-                                color: Color(0xFF7D8592),
-                                fontSize: 14.sp,
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                  ),
-                ),
-
-                SizedBox(height: 8.h),
-
-                // Day Grid
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w),
-                  child: Wrap(
-                    spacing: 8.w,
-                    runSpacing: 8.h,
-                    children: List.generate(42, (i) {
-                      final dayNum = i - startOffset + 1;
-                      final inMonth = dayNum >= 1 && dayNum <= daysInMonth;
-                      DateTime? current =
-                          inMonth
-                              ? DateTime(
-                                _displayedMonth.year,
-                                _displayedMonth.month,
-                                dayNum,
-                              )
-                              : null;
-
-                      bool isStart =
-                          current != null &&
-                          _rangeStart != null &&
-                          _isSameDate(current, _rangeStart!);
-                      bool isEnd =
-                          current != null &&
-                          _rangeEnd != null &&
-                          _isSameDate(current, _rangeEnd!);
-                      bool inRange =
-                          current != null &&
-                          _rangeStart != null &&
-                          _rangeEnd != null &&
-                          current.isAfter(_rangeStart!) &&
-                          current.isBefore(_rangeEnd!);
-
-                      Color bg = Colors.transparent;
-                      Color txt =
-                          inMonth ? Color(0xFF202860) : Color(0x4D364287);
-
-                      if (isStart || isEnd) {
-                        bg = Color(0xFFB3A3F5);
-                        txt = Colors.white;
-                      } else if (inRange) {
-                        bg = Color(0xFFB3A3F5).withOpacity(0.4);
-                        txt = Colors.white;
-                      }
-
-                      return GestureDetector(
-                        onTap: inMonth ? () => _onDayTap(current!) : null,
-                        child: Container(
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children:
+                      weekDays.map((d) {
+                        return Container(
                           width: 40.w,
-                          height: 40.h,
+                          height: 28.h,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: bg,
-                            borderRadius: BorderRadius.horizontal(
-                              left:
-                                  isStart ? Radius.circular(14.r) : Radius.zero,
-                              right:
-                                  isEnd ? Radius.circular(14.r) : Radius.zero,
-                            ),
+                            color: Color(0xFFF4F9FD),
+                            borderRadius: BorderRadius.circular(7.r),
                           ),
                           child: Text(
-                            inMonth ? '$dayNum' : '',
-                            style: TextStyle(color: txt, fontSize: 14.sp),
+                            d,
+                            style: TextStyle(
+                              color: Color(0xFF7D8592),
+                              fontSize: 12.sp,
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                ),
+              ),
+
+              SizedBox(height: 8.h),
+
+              // Day Grid
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Wrap(
+                  spacing: 8.w,
+                  runSpacing: 8.h,
+                  children: List.generate(42, (i) {
+                    final dayNum = i - startOffset + 1;
+                    final inMonth = dayNum >= 1 && dayNum <= daysInMonth;
+                    DateTime? current =
+                        inMonth
+                            ? DateTime(
+                              _displayedMonth.year,
+                              _displayedMonth.month,
+                              dayNum,
+                            )
+                            : null;
+
+                    bool isStart =
+                        current != null &&
+                        _rangeStart != null &&
+                        _isSameDate(current, _rangeStart!);
+                    bool isEnd =
+                        current != null &&
+                        _rangeEnd != null &&
+                        _isSameDate(current, _rangeEnd!);
+                    bool inRange =
+                        current != null &&
+                        _rangeStart != null &&
+                        _rangeEnd != null &&
+                        current.isAfter(_rangeStart!) &&
+                        current.isBefore(_rangeEnd!);
+
+                    Color bg = Colors.transparent;
+                    Color txt = inMonth ? Color(0xFF202860) : Color(0x4D364287);
+
+                    if (isStart || isEnd) {
+                      bg = Color(0xFFB3A3F5);
+                      txt = Colors.white;
+                    } else if (inRange) {
+                      bg = Color(0xFFB3A3F5).withOpacity(0.4);
+                      txt = Colors.white;
+                    }
+
+                    return GestureDetector(
+                      onTap: inMonth ? () => _onDayTap(current!) : null,
+                      child: Container(
+                        width: 40.w,
+                        height: 40.h,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: bg,
+                          borderRadius: BorderRadius.horizontal(
+                            left: isStart ? Radius.circular(14.r) : Radius.zero,
+                            right: isEnd ? Radius.circular(14.r) : Radius.zero,
                           ),
                         ),
-                      );
-                    }),
-                  ),
+                        child: Text(
+                          inMonth ? '$dayNum' : '',
+                          style: TextStyle(color: txt, fontSize: 12.sp),
+                        ),
+                      ),
+                    );
+                  }),
                 ),
+              ),
 
-                SizedBox(height: 16.h),
-              ],
-            ),
+              SizedBox(height: 16.h),
+            ],
           ),
         ),
       ),
@@ -259,14 +242,13 @@ class _DatePickerDesignState extends State<DatePickerDesign> {
   }
 }
 
-/// ✅ لعرض الـ Dialog بخلفية غير شفافة كلياً
 void showDatePickerDialog(
   BuildContext context, {
   void Function(DateTime, DateTime)? onRangeSelected,
 }) {
   showDialog(
     context: context,
-    barrierColor: Colors.black.withOpacity(0.3), // ← هنا نعدل الخلفية
+    barrierColor: Colors.black.withOpacity(0.3),
     builder: (_) => DatePickerDesign(onRangeSelected: onRangeSelected),
   );
 }

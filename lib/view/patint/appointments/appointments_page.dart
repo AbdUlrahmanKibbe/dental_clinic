@@ -73,7 +73,8 @@ class AppointmentsPage extends StatelessWidget {
                             FadeInUpBig(
                               duration: const Duration(milliseconds: 200),
                               child: Text(
-                                'Mayıs',
+                                controller
+                                    .currentMonthName, // يعرض اسم الشهر الحالي تلقائياً مثل: Temmuz
                                 style: AppTextStyles.subHeader,
                               ),
                             ),

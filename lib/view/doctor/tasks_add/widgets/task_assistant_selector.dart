@@ -18,11 +18,15 @@ class TaskAssistantSelector extends StatelessWidget {
         const SizedBox(height: 8),
         Obx(() => GestureDetector(
           onTap: () async {
-            final selected = await Get.toNamed(AppRoutes.assistants); 
-            if (selected != null && selected is String) {
-              ctrl.selectedAssistant.value = selected; 
-            }
-          },
+  final selected = await Get.toNamed(
+    AppRoutes.assistants,
+    arguments: {'fromTaskPage': true}, //  تمرير القيمة
+  );
+  if (selected != null && selected is String) {
+    ctrl.selectedAssistant.value = selected;
+  }
+},
+
           child: Container(
             height: 48,
             padding: const EdgeInsets.symmetric(horizontal: 12),

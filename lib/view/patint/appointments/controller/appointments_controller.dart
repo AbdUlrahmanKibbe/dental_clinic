@@ -1,41 +1,49 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class AppointmentsController extends GetxController {
-  final selectedDayIndex = 4.obs;
-  final selectedTimeSlot = '9:00 am'.obs;
+  final selectedDayIndex = 0.obs;
+  final selectedTimeSlot = ''.obs;
 
-  final List<Map<String, dynamic>> days = [
-    {'label': 'Cum', 'number': 1},
-    {'label': 'Cmt', 'number': 2},
-    {'label': 'Pzr', 'number': 3},
-    {'label': 'Pzt', 'number': 4},
-    {'label': 'Sal', 'number': 5},
-    {'label': 'Çar', 'number': 6},
-    {'label': 'Per', 'number': 7},
-    {'label': 'Cum', 'number': 10},
-    {'label': 'Cmt', 'number': 11},
-    {'label': 'Pzr', 'number': 12},
-    {'label': 'Pzt', 'number': 13},
-    {'label': 'Sal', 'number': 14},
-    {'label': 'Çar', 'number': 15},
-  ];
+  final DateTime currentDate = DateTime.now();
+
+  String get currentMonthName => DateFormat.MMMM('tr').format(currentDate);
+
+  List<Map<String, dynamic>> get days {
+    final daysInMonth = DateUtils.getDaysInMonth(currentDate.year, currentDate.month);
+    return List.generate(daysInMonth, (i) {
+      final d = DateTime(currentDate.year, currentDate.month, i + 1);
+      return {
+        'label': DateFormat.E('tr').format(d), 
+        'number': d.day,
+      };
+    });
+  }
 
   final List<String> morningSlots = [
-    '8:30 am',
-    '9:00 am',
-    '9:30 am',
-    '10:00 am',
-    '10:30 am',
-    '11:00 am',
-    '11:30 am',
+    '08:30',
+    '09:00',
+    '09:30',
+    '10:00',
+    '10:30',
+    '11:00',
+    '11:30',
   ];
 
   final List<String> afternoonSlots = [
-    '13:30 pm',
-    '14:00 pm',
-    '14:30 pm',
-    '15:00 pm',
-    '15:30 pm',
-    '16:00 pm',
+    '13:30',
+    '14:00',
+    '14:30',
+    '15:00',
+    '15:30',
+    '16:00',
   ];
+
+  @override
+  void onInit() {
+    super.onInit();
+    selectedDayIndex.value = currentDate.day - 1;
+    selectedTimeSlot.value = morningSlots.first;
+  }
 }

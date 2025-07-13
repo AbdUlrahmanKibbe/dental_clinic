@@ -1,12 +1,16 @@
-import 'package:dental_clinic/core/constants/app_colors.dart';
-import 'package:dental_clinic/routes/app_pages.dart';
-import 'package:dental_clinic/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/date_symbol_data_local.dart'; 
+import 'package:dental_clinic/core/constants/app_colors.dart';
+import 'package:dental_clinic/routes/app_pages.dart';
+import 'package:dental_clinic/routes/app_routes.dart';
+import 'package:intl/intl.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('tr', null);
+  Intl.defaultLocale = 'tr'; 
   runApp(const MyApp());
 }
 

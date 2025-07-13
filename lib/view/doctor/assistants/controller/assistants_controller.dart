@@ -1,9 +1,17 @@
 import 'package:get/get.dart';
 
 class AssistantsController extends GetxController {
-  final RxList<Map<String, String>> assistants = <Map<String, String>>[
-    { 'name': 'Ahmed Hafız', 'avatar': 'assets/images/img_profile.png' },
-  ].obs;
+final RxList<Map<String, String>> assistants = <Map<String, String>>[
+  {
+    'name':  'Ahmed Hafız',
+    'avatar': 'assets/images/img_profile1.png',
+    'phone': '0551 069 15 61',
+    'tcNo':  '77689754792',
+    'heart': 'Yok',
+    'sugar': 'Yok',
+    'age':   '24',
+  },
+].obs;
 
   final RxList<Map<String, String>> filtered = <Map<String, String>>[].obs;
   final RxString query = ''.obs;

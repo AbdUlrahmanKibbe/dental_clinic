@@ -2,7 +2,7 @@
 import 'package:get/get.dart';
 
 class TasksController extends GetxController {
-  // غيّر Map<String, String> إلى Map<String, dynamic>
+  /// قائمة المهام
   final RxList<Map<String, dynamic>> tasks = <Map<String, dynamic>>[
     {
       'name': 'Ahmed Hafız',
@@ -18,6 +18,7 @@ class TasksController extends GetxController {
     },
   ].obs;
 
+  /// إضافة مهمة جديدة
   void addTask(Map<String, dynamic> task) {
     tasks.add(task);
   }

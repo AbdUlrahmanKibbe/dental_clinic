@@ -1,22 +1,32 @@
+
 import 'package:dental_clinic/core/constants/app_colors.dart';
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
 import 'package:dental_clinic/view/doctor/asistan_add/controller/add_asistan_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'widgets/asistan_field.dart';
 
 class AddAsistanPage extends StatelessWidget {
   const AddAsistanPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final ctrl = Get.put(AddAsistanController());
-    final nameCtrl = TextEditingController(text: 'Ahmet Ekrem HAFIZ');
-    final phoneCtrl = TextEditingController(text: '0551 069 15 61');
-    final tcCtrl = TextEditingController(text: '77689754792');
-    final heartCtrl = TextEditingController(text: 'Yok');
-    final sugarCtrl = TextEditingController(text: 'Yok');
-    final ageCtrl = TextEditingController(text: '24');
+      final ctrl = Get.put(AddAsistanController());
+
+  final args = Get.arguments;
+  Map<String, String>? assistant;
+
+  if (args is Map<String, String>) {
+    assistant = args;
+  }
+
+    final nameCtrl  = TextEditingController(text: assistant?['name'] ?? '');
+    final phoneCtrl = TextEditingController(text: assistant?['phone'] ?? '');
+    final tcCtrl    = TextEditingController(text: assistant?['tcNo'] ?? '');
+    final heartCtrl = TextEditingController(text: assistant?['heart'] ?? 'Yok');
+    final sugarCtrl = TextEditingController(text: assistant?['sugar'] ?? 'Yok');
+    final ageCtrl   = TextEditingController(text: assistant?['age'] ?? '');
+
+    final isViewOnly = assistant != null;
 
     return Scaffold(
       body: Stack(
@@ -30,20 +40,18 @@ class AddAsistanPage extends StatelessWidget {
               ),
             ),
           ),
-
-          // Custom header: back arrow + title, no AppBar
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 children: [
                   GestureDetector(
-                    onTap: () => Navigator.of(context).pop(),
+                    onTap: () => Get.back(),
                     child: const BackButton(color: Colors.white),
                   ),
                   Expanded(
                     child: Text(
-                      'Asistan Ekle',
+                      isViewOnly ? 'Asistan Detay' : 'Asistan Ekle',
                       textAlign: TextAlign.center,
                       style: AppTextStyles.header.copyWith(color: Colors.white),
                     ),
@@ -53,8 +61,6 @@ class AddAsistanPage extends StatelessWidget {
               ),
             ),
           ),
-
-          // Rounded image at fixed position
           Positioned(
             top: MediaQuery.of(context).padding.top + 64,
             left: 0,
@@ -63,7 +69,7 @@ class AddAsistanPage extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(18),
                 child: Image.asset(
-                  'assets/images/img_profile1.png',
+                  assistant?['avatar'] ?? 'assets/images/img_profile1.png',
                   width: 210,
                   height: 210,
                   fit: BoxFit.cover,
@@ -71,8 +77,6 @@ class AddAsistanPage extends StatelessWidget {
               ),
             ),
           ),
-
-          // DraggableScrollableSheet allowing full expand to top
           DraggableScrollableSheet(
             initialChildSize: 0.57,
             minChildSize: 0.57,
@@ -88,74 +92,48 @@ class AddAsistanPage extends StatelessWidget {
                   controller: scroll,
                   padding: const EdgeInsets.fromLTRB(24, 60, 24, 24),
                   children: [
-                    AsistanField(
-                      label: 'İsim Soyisim',
-                      icon: Icons.person,
-                      controller: nameCtrl,
-                    ),
+                    _buildField('İsim Soyisim', Icons.person, nameCtrl, isViewOnly),
                     const SizedBox(height: 16),
-                    AsistanField(
-                      label: 'Telefon Numarası',
-                      icon: Icons.phone,
-                      controller: phoneCtrl,
-                      keyboardType: TextInputType.phone,
-                    ),
+                    _buildField('Telefon Numarası', Icons.phone, phoneCtrl, isViewOnly),
                     const SizedBox(height: 16),
-                    AsistanField(
-                      label: 'T.C Kimlik No',
-                      icon: Icons.credit_card,
-                      controller: tcCtrl,
-                      keyboardType: TextInputType.number,
-                    ),
+                    _buildField('T.C Kimlik No', Icons.credit_card, tcCtrl, isViewOnly),
                     const SizedBox(height: 16),
-                    AsistanField(
-                      label: 'Kalp rahatsızlığı',
-                      icon: Icons.favorite,
-                      controller: heartCtrl,
-                    ),
+                    _buildField('Kalp rahatsızlığı', Icons.favorite, heartCtrl, isViewOnly),
                     const SizedBox(height: 16),
-                    AsistanField(
-                      label: 'Şeker Ve Diyabet',
-                      icon: Icons.opacity,
-                      controller: sugarCtrl,
-                    ),
+                    _buildField('Şeker Ve Diyabet', Icons.opacity, sugarCtrl, isViewOnly),
                     const SizedBox(height: 16),
-                    AsistanField(
-                      label: 'Yaş',
-                      icon: Icons.calendar_today,
-                      controller: ageCtrl,
-                      keyboardType: TextInputType.number,
-                    ),
+                    _buildField('Yaş', Icons.calendar_today, ageCtrl, isViewOnly),
                     const SizedBox(height: 32),
-                    SizedBox(
-                      height: 56,
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
+                    if (!isViewOnly)
+                      SizedBox(
+                        height: 56,
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(18),
+                            ),
                           ),
-                        ),
-                        onPressed: () {
-                          ctrl.name.value = nameCtrl.text;
-                          ctrl.phone.value = phoneCtrl.text;
-                          ctrl.tcNo.value = tcCtrl.text;
-                          ctrl.heart.value = heartCtrl.text;
-                          ctrl.sugar.value = sugarCtrl.text;
-                          ctrl.age.value = ageCtrl.text;
-                          ctrl.submit();
-                        },
-                        child: const Text(
-                          'Asistan Ekle',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                          onPressed: () {
+                            ctrl.name.value = nameCtrl.text;
+                            ctrl.phone.value = phoneCtrl.text;
+                            ctrl.tcNo.value = tcCtrl.text;
+                            ctrl.heart.value = heartCtrl.text;
+                            ctrl.sugar.value = sugarCtrl.text;
+                            ctrl.age.value = ageCtrl.text;
+                            ctrl.submit();
+                          },
+                          child: const Text(
+                            'Asistan Ekle',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               );
@@ -163,6 +141,41 @@ class AddAsistanPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildField(String label, IconData icon, TextEditingController controller, bool readOnly) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.black)),
+        const SizedBox(height: 6),
+        Container(
+          height: 50,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(color: Colors.grey.shade300),
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, color: Colors.grey),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  readOnly: readOnly,
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                    isDense: true,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

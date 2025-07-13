@@ -1,17 +1,29 @@
+
 import 'package:get/get.dart';
-import 'package:flutter/material.dart';
+import 'package:dental_clinic/view/doctor/assistants/controller/assistants_controller.dart';
 
 class AddAsistanController extends GetxController {
-  final name = ''.obs;
-  final phone = ''.obs;
-  final tcNo = ''.obs;
-  final heart = 'Yok'.obs;
-  final sugar = 'Yok'.obs;
-  final age = ''.obs;
+  final AssistantsController _asCtrl = Get.find();
+
+  var name  = ''.obs;
+  var phone = ''.obs;
+  var tcNo  = ''.obs;
+  var heart = 'Yok'.obs;
+  var sugar = 'Yok'.obs;
+  var age   = ''.obs;
 
   void submit() {
-    // TODO: handle submission logic
-    debugPrint('Asistan Ekle: ');
-    debugPrint('Name: ${name.value}, Phone: ${phone.value}, TC: ${tcNo.value}, Heart: ${heart.value}, Sugar: ${sugar.value}, Age: ${age.value}');
-  }
+  final newAsst = {
+    'name':  name.value,
+    'phone': phone.value,
+    'tcNo':  tcNo.value,
+    'heart': heart.value,
+    'sugar': sugar.value,
+    'age':   age.value,
+    'avatar':'assets/images/img_profile1.png',
+  };
+  _asCtrl.addAssistant(newAsst);
+  Get.back(result: name.value); 
+}
+
 }

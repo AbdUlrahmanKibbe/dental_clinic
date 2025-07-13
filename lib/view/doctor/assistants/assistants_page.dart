@@ -1,4 +1,5 @@
 import 'package:dental_clinic/core/constants/app_text_styles.dart';
+import 'package:dental_clinic/routes/app_routes.dart';
 import 'package:dental_clinic/view/doctor/assistants/controller/assistants_controller.dart';
 import 'package:dental_clinic/view/doctor/assistants/widgets/add_assistant_button.dart';
 import 'package:dental_clinic/view/doctor/assistants/widgets/assistants_list.dart';
@@ -36,7 +37,7 @@ class AssistantsPage extends StatelessWidget {
             const SizedBox(height: 18),
             AddAssistantButton(
               onPressed: () {
-                // مثال: Get.to(() => AddAssistantPage());
+                Get.toNamed(AppRoutes.add_asistan);
               },
             ),
             const SizedBox(height: 18),
