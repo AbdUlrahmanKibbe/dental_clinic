@@ -1,3 +1,4 @@
+import 'package:dental_clinic/routes/app_routes.dart';
 import 'package:dental_clinic/view/doctor/patients/controller/patients_controller.dart';
 import 'package:dental_clinic/view/doctor/patients/widgets/add_button.dart';
 import 'package:dental_clinic/view/doctor/patients/widgets/patient_item.dart';
@@ -61,7 +62,11 @@ class PatientsPage extends StatelessWidget {
 
             FadeInUp(
               duration: const Duration(milliseconds: 300),
-              child: AddPatientButton(onPressed: () {}),
+              child: AddPatientButton(
+                onPressed: () {
+                  Get.toNamed(AppRoutes.add_patient);
+                },
+              ),
             ),
             const SizedBox(height: 17),
 

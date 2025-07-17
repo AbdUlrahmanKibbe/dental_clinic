@@ -2,7 +2,7 @@
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
-  var doctorName = 'Dr. Emad'.obs;
+  var doctorName = 'Dt. Mustafa Erşahan'.obs;
   var doctorImageUrl = 'assets/images/f_home1.svg'.obs;
   var statusText = 'Dinliyici...'.obs;
 

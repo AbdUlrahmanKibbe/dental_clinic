@@ -1,7 +1,6 @@
 import 'package:dental_clinic/view/doctor/navigation/controller/navigation_controller.dart';
 import 'package:dental_clinic/view/doctor/navigation/widget/doctor_bottom_nav_bar.dart';
-import 'package:dental_clinic/view/patint/notification/controller/notification_controller.dart';
-import 'package:dental_clinic/view/patint/notification/notification_page.dart';
+import 'package:dental_clinic/view/doctor/notification/doctor_notification_page.dart';
 import 'package:dental_clinic/view/patint/supports/supports_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,15 +8,14 @@ import 'package:dental_clinic/view/doctor/home/doctor_home_page.dart';
 
 class DoctorMainNavigationPage extends StatelessWidget {
   DoctorMainNavigationPage({super.key}) {
-    // تسجيل الكنترولرات
-    Get.lazyPut(() => NotificationController(), fenix: true);
+
     Get.put(DoctorNavigationController());
   }
 
   final List<Widget> pages = [
     DoctorHomePage(),
     const SupportsPage(customHeader: true),
-    NotificationPage(),
+    DoctorNotificationPage(),
   ];
 
   @override

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/svg.dart';
@@ -11,9 +10,9 @@ class HomeAppBar extends GetView<DoctorHomeController> {
   @override
   Widget build(BuildContext context) {
     final navCtrl = Get.find<DoctorNavigationController>();
-    
+
     return Container(
-      height: 140,
+      height: 130,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [AppColors.primary, AppColors.secondaryGradient],
@@ -22,7 +21,7 @@ class HomeAppBar extends GetView<DoctorHomeController> {
         ),
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
       ),
-      padding: EdgeInsets.only(top: 40, left: 16, right: 16, bottom: 30),
+      padding: EdgeInsets.only(top: 60, left: 16, right: 16, bottom: 30),
       child: Row(
         children: [
           // صورة البروفايل واسم الدكتور كما كان...

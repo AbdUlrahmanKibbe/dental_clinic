@@ -48,6 +48,9 @@ class DoctorHomeController extends GetxController {
       case 'Asistanlarım':
         Get.toNamed(AppRoutes.assistants);
         break;
+      case 'Kuponlar':
+        Get.toNamed(AppRoutes.doctor_coupons);
+        break;
       default:
         break;
     }

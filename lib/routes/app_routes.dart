@@ -28,7 +28,11 @@ abstract class AppRoutes {
   static const doctor_main_navigation = '/doctor_main_navigation';
   static const reportdetail = '/report_petail';
   static const add_asistan = '/add_asistan';
-    
   
-    
+  static const add_patient = '/add_patient';
+  static const doctor_coupons = '/doctor_coupons';
+  static const doctor_add_coupon = '/doctor_add_coupon';
+  static const notification_detail = '/notification_detail';
+  static const doctor_notification_detail = '/doctor_notification_detail';
+
 }
